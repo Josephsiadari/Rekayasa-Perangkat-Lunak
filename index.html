@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library SMK Sasmita Jaya 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+        .unpam-header { background-color: #002147; }
+        .unpam-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #0891b2 100%); }
+        .modal-overlay { background-color: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px); transition: opacity 0.3s ease; }
+        .ad-slide { display: none; animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ad-slide.active { display: flex; flex-direction: column; height: 100%; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dot { transition: all 0.3s ease; }
+        .dot.active { width: 1.5rem; background-color: #1e40af; }
+        .book-cover-container { width: 100%; height: 200px; overflow: hidden; background-color: #f3f4f6; }
+        .book-cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .group:hover .book-cover-img { transform: scale(1.1); }
+        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <div id="ad-modal" class="fixed inset-0 z-[100] flex items-center justify-center modal-overlay p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden relative border-4 border-blue-900/10 h-[500px] flex flex-col">
+            <div id="slides-container" class="flex-grow overflow-hidden text-gray-900">
+                <div class="ad-slide active unpam-gradient text-white p-6 text-center justify-center items-center h-full">
+                    <img src="https://4.bp.blogspot.com/-vWw_fsPhM8A/TvhSbbTEDvI/AAAAAAAAAGI/phSvwokQdKo/s1600/LOGO_SJ.jpg" alt="Logo" class="h-16 mb-4 rounded-full bg-white p-1">
+                    <h2 class="text-xl font-extrabold mb-1 uppercase tracking-tighter">Selamat Datang</h2>
+                    <p class="text-sm text-blue-100 italic mb-4">Perpustakaan SMK Sasmita Jaya 1</p>
+                    <div class="bg-white/10 px-4 py-1.5 rounded-full text-[9px] font-semibold border border-white/20 uppercase tracking-widest mb-6">Membangun Masa Depan Literasi</div>
+                    <button onclick="closeAdModal()" class="mt-auto mb-4 bg-white/20 hover:bg-white/30 text-[10px] px-8 py-2.5 rounded-full font-bold uppercase tracking-widest border border-white/30 transition-all shadow-sm">Tutup Info</button>
+                </div>
+                <div class="ad-slide bg-white p-6 text-center justify-center items-center h-full text-gray-900">
+                    <div class="text-blue-900 mb-4 font-extrabold uppercase tracking-widest text-[9px]">Pengurus Perpustakaan</div>
+                    <div class="flex gap-3 mb-6">
+                        <div class="flex flex-col items-center"><div class="w-12 h-12 bg-gray-100 rounded-full mb-1 flex items-center justify-center border border-gray-200"><i data-lucide="user" class="text-blue-900 w-6 h-6"></i></div><span class="text-[7px] font-bold text-gray-500 uppercase">Kepala Sekolah</span></div>
+                        <div class="flex flex-col items-center"><div class="w-12 h-12 bg-gray-100 rounded-full mb-1 flex items-center justify-center border border-gray-200"><i data-lucide="user-check" class="text-blue-900 w-6 h-6"></i></div><span class="text-[7px] font-bold text-gray-500 uppercase">Wakasek</span></div>
+                        <div class="flex flex-col items-center"><div class="w-12 h-12 bg-gray-100 rounded-full mb-1 flex items-center justify-center border border-gray-200"><i data-lucide="book-open" class="text-blue-900 w-6 h-6"></i></div><span class="text-[7px] font-bold text-gray-500 uppercase">Kepala Perpus</span></div>
+                    </div>
+                    <p class="text-gray-400 max-w-[220px] italic text-[10px] leading-snug mb-4">"Kami berkomitmen memberikan pelayanan literasi terbaik."</p>
+                    <button onclick="closeAdModal()" class="bg-blue-900 hover:bg-blue-800 text-white text-[10px] px-8 py-2.5 rounded-full font-bold uppercase tracking-widest transition-all shadow-md">Tutup Info</button>
+                </div>
+                <div class="ad-slide bg-gray-50 p-6 justify-center items-center text-center h-full text-gray-900">
+                    <h2 class="text-lg font-extrabold text-blue-900 mb-4 uppercase tracking-tighter">KONTAK KAMI</h2>
+                    <div class="w-full max-w-[260px] space-y-2 mb-6 text-left">
+                        <a href="http://telegram.me/perpustakaansasmitajaya1_bot" target="_blank" class="flex items-center gap-2 bg-blue-600 text-white p-2 rounded-lg shadow-sm hover:bg-blue-700 transition-all"><i data-lucide="message-square" class="w-4 h-4"></i><span class="font-bold text-[9px] uppercase">Chatbot Telegram (Klik)</span></a>
+                        <div class="flex items-center gap-2 bg-white p-2 rounded-lg shadow-sm border border-gray-100"><i data-lucide="instagram" class="text-pink-500 w-3.5 h-3.5"></i><span class="font-bold text-gray-600 text-[9px]">@perpus.sasmita.jaya1</span></div>
+                        <div class="flex items-center gap-2 bg-white p-2 rounded-lg shadow-sm border border-gray-100"><i data-lucide="phone" class="text-green-500 w-3.5 h-3.5"></i><span class="font-bold text-gray-600 text-[9px]">0812-9588-5554</span></div>
+                    </div>
+                    <button onclick="closeAdModal()" class="bg-blue-900 hover:bg-blue-800 text-white text-[10px] px-8 py-2.5 rounded-full font-bold uppercase tracking-widest transition-all shadow-md">Tutup Info</button>
+                </div>
+                <div class="ad-slide bg-blue-950 text-white p-6 justify-center items-center text-center h-full">
+                    <h3 class="text-base font-bold mb-4 text-cyan-400 border-l-4 border-cyan-400 pl-2 uppercase tracking-tight">Visi & Misi</h3>
+                    <p class="text-[10px] leading-tight opacity-90 mb-4 px-4 italic text-blue-50">"Menjadi rujukan digital yang unggul guna terwujudnya lulusan yang religius."</p>
+                    <button onclick="closeAdModal()" class="mt-auto mb-4 bg-cyan-600 hover:bg-cyan-500 text-white text-[10px] px-8 py-2.5 rounded-full font-bold uppercase tracking-widest transition-all shadow-md">Tutup Info</button>
+                </div>
+                <div class="ad-slide bg-white p-6 text-center justify-center items-center h-full text-gray-900">
+                    <div class="bg-blue-50 p-2.5 rounded-full mb-3 mt-4 text-blue-800"><i data-lucide="clock" class="w-8 h-8"></i></div>
+                    <h3 class="text-base font-extrabold text-blue-900 mb-4 uppercase tracking-tight">OPERASIONAL</h3>
+                    <div class="space-y-1.5 w-full max-w-[200px] mb-8 mx-auto">
+                        <div class="flex justify-between border-b pb-1 text-[10px] text-gray-600"><span>Senin - Jumat</span><span class="font-bold text-blue-800">07:00 - 14:30</span></div>
+                        <div class="flex justify-between text-red-500 font-bold italic text-[10px]"><span>Sabtu - Minggu</span><span>Libur</span></div>
+                    </div>
+                    <button onclick="closeAdModal()" class="bg-blue-900 hover:bg-blue-800 text-white text-[10px] px-8 py-2.5 rounded-full font-bold uppercase tracking-widest transition-all shadow-md">Tutup Info</button>
+                </div>
+            </div>
+            <div class="p-3 flex justify-center gap-2 border-t border-gray-50 bg-gray-50/50">
+                <div class="dot w-2 h-2 rounded-full bg-gray-300 active" data-idx="0"></div>
+                <div class="dot w-2 h-2 rounded-full bg-gray-300" data-idx="1"></div>
+                <div class="dot w-2 h-2 rounded-full bg-gray-300" data-idx="2"></div>
+                <div class="dot w-2 h-2 rounded-full bg-gray-300" data-idx="3"></div>
+                <div class="dot w-2 h-2 rounded-full bg-gray-300" data-idx="4"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="unpam-header text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showView('home')">
+                <img src="https://4.bp.blogspot.com/-vWw_fsPhM8A/TvhSbbTEDvI/AAAAAAAAAGI/phSvwokQdKo/s1600/LOGO_SJ.jpg" alt="Logo" class="h-8 brightness-110">
+                <h1 class="text-sm md:text-base font-semibold tracking-wide">Perpustakaan SMK Sasmita Jaya 1</h1>
+            </div>
+            <a href="http://telegram.me/perpustakaansasmitajaya1_bot" target="_blank" class="hidden md:flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded-full text-[9px] font-bold transition-all border border-blue-400">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> CHATBOT TELEGRAM
+            </a>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm text-gray-900">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-6 h-full">
+                <button onclick="showView('home')" class="text-gray-700 hover:text-blue-900 font-bold text-sm transition-all uppercase tracking-tight h-full px-2 border-b-2 border-transparent hover:border-blue-900 flex items-center">Beranda</button>
+                <div class="relative dropdown h-full">
+                    <button class="text-gray-700 hover:text-blue-900 font-bold text-sm transition-all uppercase tracking-tight h-full px-2 border-b-2 border-transparent hover:border-blue-900 flex items-center gap-1">
+                        Profil <i data-lucide="chevron-down" class="w-4 h-4 text-gray-700"></i>
+                    </button>
+                    <div class="dropdown-menu hidden absolute left-0 w-64 bg-white border border-gray-100 shadow-xl rounded-b-xl overflow-hidden z-[60]">
+                        <button onclick="showView('profil-sambutan')" class="w-full text-left px-5 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 border-b border-gray-50 transition-all uppercase">Sambutan Kepala Perpus</button>
+                        <button onclick="showView('profil-visi-misi')" class="w-full text-left px-5 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 border-b border-gray-50 transition-all uppercase">Visi & Misi</button>
+                        <button onclick="showView('profil-struktur')" class="w-full text-left px-5 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 border-b border-gray-50 transition-all uppercase">Struktur Organisasi</button>
+                        <button onclick="showView('profil-sejarah')" class="w-full text-left px-5 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 border-b border-gray-50 transition-all uppercase">Sejarah</button>
+                        <button onclick="showView('profil-bidang-kerja')" class="w-full text-left px-5 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 border-b border-gray-50 transition-all uppercase">Bidang Kerja</button>
+                        <button onclick="showView('profil-sarana')" class="w-full text-left px-5 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 transition-all uppercase">Sarana & Prasarana</button>
+                    </div>
+                </div>
+                <button onclick="showView('catalog')" class="text-gray-700 hover:text-blue-900 font-bold text-sm transition-all uppercase tracking-tight h-full px-2 border-b-2 border-transparent hover:border-blue-900 flex items-center">Katalog</button>
+            </div>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="flex-grow"></main>
+
+    <footer class="bg-white border-t mt-auto py-10 text-gray-900">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="font-bold text-blue-900 uppercase text-sm mb-4">Sasmita Jaya 1</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">Sistem Informasi Perpustakaan Digital SMK Sasmita Jaya 1 Pamulang. Literasi mandiri untuk masa depan gemilang.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-800 uppercase text-sm mb-4">Navigasi</h4>
+                <ul class="space-y-2 text-xs text-gray-500">
+                    <li onclick="showView('catalog')" class="hover:text-blue-600 cursor-pointer">Katalog Online</li>
+                    <li onclick="showView('profil-sejarah')" class="hover:text-blue-600 cursor-pointer">Sejarah</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-800 uppercase text-sm mb-4">Kontak Kami</h4>
+                <ul class="space-y-2 text-xs text-gray-500">
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-800"></i> Pamulang Barat, Tangsel.</li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-blue-600"></i>
+                        <a href="http://telegram.me/perpustakaansasmitajaya1_bot" target="_blank" class="font-bold text-blue-700 underline uppercase">Chatbot Telegram</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed top-24 right-4 z-[9999] space-y-2 pointer-events-none"></div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const CONFIG = {
+            TELEGRAM_BOT_TOKEN: "8778716868:AAGdDoD1SVhKbzUKE7yYQVNn3oyoqPdJFYI",
+            TELEGRAM_CHAT_ID: "1379320730",
+            ADMIN_PASSWORD: "Perpustakaan Sasmita Jaya 1_Admin",
+            FINE_PER_DAY: 1000,
+            FINE_DAMAGE_STUDY: 20000,
+            FINE_DAMAGE_NOVEL: 5000,
+            LOAN_DURATION_DAYS: 7
+        };
+
+        // --- HITUNG HARI KERJA (SKIP SABTU & MINGGU) ---
+        function addWorkingDays(startDate, days) {
+            let date = new Date(startDate);
+            let added = 0;
+            while (added < days) {
+                date.setDate(date.getDate() + 1);
+                const day = date.getDay(); // 0=Minggu, 6=Sabtu
+                if (day !== 0 && day !== 6) {
+                    added++;
+                }
+            }
+            return date;
+        }
+
+        // --- STATE DATA ---
+        let state = {
+            view: 'home',
+            adminTab: 'loans',
+            currentUser: null,
+            searchQuery: '',
+            adminSearchQuery: '',
+            currentAdSlide: 0,
+            books: [
+                { id: 1, judul: "Matematika Kelas X", penulis: "Kemendikbud", kategori: "Pelajaran", rak: "A1", stok: 5, gambar: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400" },
+                { id: 2, judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel", rak: "B2", stok: 2, gambar: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400" },
+                { id: 3, judul: "Biologi Dasar", penulis: "Campbell", kategori: "Pelajaran", rak: "A2", stok: 3, gambar: "https://images.unsplash.com/photo-1532012197367-22cada984dd5?w=400" },
+                { id: 4, judul: "Bumi Manusia", penulis: "Pramoedya Ananta Toer", kategori: "Sastra", rak: "C1", stok: 1, gambar: "https://images.unsplash.com/photo-1589998059171-988d887df646?w=400" },
+                { id: 5, judul: "Koding dan kecerdasan Artisial", penulis: "Misbachuddin", kategori: "Teknologi", rak: "D1", stok: 4, gambar: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400" }
+            ],
+            students: [
+                { nis: "12527931", nama: "AIRA NAYA PUTRI DEWI", kelas: "X AKC. 1" },
+                { nis: "12527933", nama: "AISYAH NOVA DWI HARIYANTI", kelas: "X AKC. 1" },
+                { nis: "12527936", nama: "AJENG AFRILIA PUTRI PURNAMA SARI", kelas: "X AKC. 1" },
+                { nis: "12527961", nama: "AMIRAH NURSAKINAH", kelas: "X AKC. 1" },
+                { nis: "12527973", nama: "ANINDHITA KINARA CHOIRUNISA", kelas: "X AKC. 1" },
+                { nis: "12527981", nama: "AQILA ZANZABIL", kelas: "X AKC. 1" },
+                { nis: "12528000", nama: "AZKA ZHAFIRAH", kelas: "X AKC. 1" },
+                { nis: "12528037", nama: "DHUHA AGRISHYA AMRU", kelas: "X AKC. 1" },
+                { nis: "12528054", nama: "EVA FEBRYANA", kelas: "X AKC. 1" },
+                { nis: "12528085", nama: "HAFIZH PUTRA PRATAMA", kelas: "X AKC. 1" },
+                { nis: "12528086", nama: "HAFSA CHIKA PUTIVENA", kelas: "X AKC. 1" },
+                { nis: "12528091", nama: "HANIFAH PUTRI SAIRA", kelas: "X AKC. 1" },
+                { nis: "12528093", nama: "HARYO DIMAS PRASETYO", kelas: "X AKC. 1" },
+                { nis: "12528131", nama: "KHEYRA KHALIDA ZHIA", kelas: "X AKC. 1" },
+                { nis: "12528151", nama: "MIRA ULIN AINI", kelas: "X AKC. 1" },
+                { nis: "12528213", nama: "NABILAH NUR AZIZAH", kelas: "X AKC. 1" },
+                { nis: "12528228", nama: "NAYSILA", kelas: "X AKC. 1" },
+                { nis: "12528233", nama: "NISRINA BILQIS AQILA", kelas: "X AKC. 1" },
+                { nis: "12528252", nama: "OSCA AUFA NISRINA", kelas: "X AKC. 1" },
+                { nis: "12528256", nama: "PUTRI KEYSHA RAHMAN", kelas: "X AKC. 1" },
+                { nis: "12528262", nama: "RADITYA DAMARIS", kelas: "X AKC. 1" },
+                { nis: "12528274", nama: "RAIHANUN OKTA MALIKA", kelas: "X AKC. 1" },
+                { nis: "12528289", nama: "REISA SALVA OLIVIA", kelas: "X AKC. 1" },
+                { nis: "12528296", nama: "RIANA RAHMANIA ZAHRAN", kelas: "X AKC. 1" },
+                { nis: "12528318", nama: "SAFA APRILIA RAMADANI", kelas: "X AKC. 1" },
+                { nis: "12528333", nama: "SASKIA PUTRI ANANDA", kelas: "X AKC. 1" },
+                { nis: "12528357", nama: "STEFANIA MAY SHEEREN", kelas: "X AKC. 1" },
+                { nis: "12528367", nama: "SYAIDAH ZAHRA", kelas: "X AKC. 1" },
+                { nis: "12528372", nama: "SYARIFAH AINI BALQIS", kelas: "X AKC. 1" },
+                { nis: "12528373", nama: "SYARIFAH NUR AINI", kelas: "X AKC. 1" },
+                { nis: "12528404", nama: "VIRLIANA YULITA", kelas: "X AKC. 1" },
+                { nis: "12527928", nama: "AILIN SYAMSI DENIVE TIGANA", kelas: "X AKC. 2" },
+                { nis: "12527929", nama: "AINADDIIN MARYAMA EL FIRDAUSY", kelas: "X AKC. 2" },
+                { nis: "12527954", nama: "ALYSSA RASYA", kelas: "X AKC. 2" },
+                { nis: "12527958", nama: "AMELIA GITA ANDJANI", kelas: "X AKC. 2" },
+                { nis: "12527960", nama: "AMELLINDA NESHIA PUTRI", kelas: "X AKC. 2" },
+                { nis: "12527965", nama: "ANDHINI EKA PRATIWI", kelas: "X AKC. 2" },
+                { nis: "12527974", nama: "ANINDYA RAKHA SYIFA", kelas: "X AKC. 2" },
+                { nis: "12527977", nama: "ANYA NAILAH HUMAYRA", kelas: "X AKC. 2" },
+                { nis: "12527978", nama: "APRILIA KHAIRUNISA WIDODO", kelas: "X AKC. 2" },
+                { nis: "12527979", nama: "APRILIA SEPTIANI", kelas: "X AKC. 2" },
+                { nis: "12527985", nama: "ARUM PRAMUDITA", kelas: "X AKC. 2" },
+                { nis: "12527997", nama: "AYU NADEYANA ALFARISKY", kelas: "X AKC. 2" },
+                { nis: "12528004", nama: "BELLI ANGGEL", kelas: "X AKC. 2" },
+                { nis: "12528005", nama: "BERLIAN", kelas: "X AKC. 2" },
+                { nis: "12528014", nama: "CERRY LUTVIANA LUKITA", kelas: "X AKC. 2" },
+                { nis: "12528076", nama: "FIRZA LUTFIANA DEWI", kelas: "X AKC. 2" },
+                { nis: "12528097", nama: "HAZEL MAIRA", kelas: "X AKC. 2" },
+                { nis: "12528108", nama: "INTAN AZAHRA AULIA", kelas: "X AKC. 2" },
+                { nis: "12528144", nama: "MASAGUS MUHAMMAD HAIKAL ALKAUTSAR", kelas: "X AKC. 2" },
+                { nis: "12528166", nama: "MUHAMAD REZA FAHREVI", kelas: "X AKC. 2" },
+                { nis: "12528207", nama: "MUTIARA NUR SAQINAH", kelas: "X AKC. 2" },
+                { nis: "12528221", nama: "NAISYA HAFIZA SUPENA", kelas: "X AKC. 2" },
+                { nis: "12528222", nama: "NAJLA ZIFARA AL THAFUNNISA", kelas: "X AKC. 2" },
+                { nis: "12528223", nama: "NAJWA FIBRIANI SULISTYO", kelas: "X AKC. 2" },
+                { nis: "12528234", nama: "NOVI NURHANIFA", kelas: "X AKC. 2" },
+                { nis: "12528257", nama: "PUTRI MUTIARA HAPIZAH", kelas: "X AKC. 2" },
+                { nis: "12528313", nama: "RIZKY DWI BINTANG ADITYA", kelas: "X AKC. 2" },
+                { nis: "12528340", nama: "SHABRAN CEXIO HIBER", kelas: "X AKC. 2" },
+                { nis: "12528347", nama: "SHAVIRA JULIASTYA", kelas: "X AKC. 2" },
+                { nis: "12528374", nama: "SYAVIRA AZALEA PUTRI ZA", kelas: "X AKC. 2" },
+                { nis: "12528416", nama: "ZAHRAOTULSITTA", kelas: "X AKC. 2" },
+                { nis: "12527919", nama: "ADRIAN LEONARDO GULO", kelas: "X AKL" },
+                { nis: "12527934", nama: "AISYAH PUTRI SUKMA", kelas: "X AKL" },
+                { nis: "12527967", nama: "ANDINI OKTAVIA", kelas: "X AKL" },
+                { nis: "12527971", nama: "ANGELA AGUSTIN", kelas: "X AKL" },
+                { nis: "12528006", nama: "BERTHA COSTAVINA UNIWALY", kelas: "X AKL" },
+                { nis: "12528031", nama: "DERA OKTAFIANI", kelas: "X AKL" },
+                { nis: "12528035", nama: "DEVI SAFIRA", kelas: "X AKL" },
+                { nis: "12528430", nama: "DINDA AURA ZHAFIRAH", kelas: "X AKL" },
+                { nis: "12528094", nama: "HASYIM HISBULLAH", kelas: "X AKL" },
+                { nis: "12528105", nama: "IKRAR TIRTA JANNAKA", kelas: "X AKL" },
+                { nis: "12528107", nama: "INDAH AULIA", kelas: "X AKL" },
+                { nis: "12528122", nama: "KEYSHA FIANDZIEL", kelas: "X AKL" },
+                { nis: "12528127", nama: "KHAIRANI AMALIAH PUTRI", kelas: "X AKL" },
+                { nis: "12528140", nama: "MAGDALENA JALILAH RAHMANTO", kelas: "X AKL" },
+                { nis: "12528143", nama: "MARKUS PURBA", kelas: "X AKL" },
+                { nis: "12528189", nama: "MUHAMMAD FAHRI", kelas: "X AKL" },
+                { nis: "12528217", nama: "NAFILAH NAIZZURA", kelas: "X AKL" },
+                { nis: "12528227", nama: "NAVIES ZHEFARO HUTAGAOL", kelas: "X AKL" },
+                { nis: "12528244", nama: "NUR RAHMADANI SARAGIH", kelas: "X AKL" },
+                { nis: "12528272", nama: "RAHMAH DWI ANJANI", kelas: "X AKL" },
+                { nis: "12528348", nama: "SHEILA DAFIA CILANY", kelas: "X AKL" },
+                { nis: "12528352", nama: "SITI HUZAEFAH NAJWA", kelas: "X AKL" },
+                { nis: "12528358", nama: "SUCI FITRIANDINI", kelas: "X AKL" },
+                { nis: "12528376", nama: "SYIFA FAUZIAH", kelas: "X AKL" },
+                { nis: "12528379", nama: "SYLVIANA ADILA", kelas: "X AKL" },
+                { nis: "12528381", nama: "TALITHA CHAURA FATIN", kelas: "X AKL" },
+                { nis: "12528389", nama: "TRAY RAYENDRA RAKYANDANU", kelas: "X AKL" },
+                { nis: "12528392", nama: "UMMU MAULIDA", kelas: "X AKL" },
+                { nis: "12528395", nama: "VANIA PUTRI WINATA", kelas: "X AKL" },
+                { nis: "12528410", nama: "YERICHA ANGELIA CHECILIA", kelas: "X AKL" },
+                { nis: "12528414", nama: "ZAHRA NUR'AINI", kelas: "X AKL" },
+                { nis: "12528424", nama: "ZIDHAN MULYA PRATAMA", kelas: "X AKL" },
+                { nis: "12527925", nama: "AHMAD SYAFIQ", kelas: "X DKV. 1" },
+                { nis: "12527952", nama: "ALVIS SYA'NA RAMADHAN", kelas: "X DKV. 1" },
+                { nis: "12527975", nama: "ANJAS FIRDAUS ELIYASA SAPUTRA", kelas: "X DKV. 1" },
+                { nis: "12527976", nama: "ANNISA DWI SAFIRA", kelas: "X DKV. 1" },
+                { nis: "12527990", nama: "ATAYA NADHIF RIZKULLAH PUTRA REZANA", kelas: "X DKV. 1" },
+                { nis: "12528009", nama: "BULAN ZAHARI WIPA", kelas: "X DKV. 1" },
+                { nis: "12528018", nama: "CHESIL TRI ANJANI", kelas: "X DKV. 1" },
+                { nis: "12528030", nama: "DENIZ SAPUTRA", kelas: "X DKV. 1" },
+                { nis: "12528036", nama: "DEWI PUSPITA SARI", kelas: "X DKV. 1" },
+                { nis: "12528061", nama: "FAHRI KHANANI", kelas: "X DKV. 1" },
+                { nis: "12528089", nama: "HAIKAL DWI PUTRA", kelas: "X DKV. 1" },
+                { nis: "12528110", nama: "IRSYADIL QORDOFA ALI", kelas: "X DKV. 1" },
+                { nis: "12528120", nama: "KEIZBAN SEPTIA QODAR", kelas: "X DKV. 1" },
+                { nis: "12528125", nama: "KEYZIA FAUZIYYAH LABIIBAH", kelas: "X DKV. 1" },
+                { nis: "12528148", nama: "MEYKE SYALOM MITHA", kelas: "X DKV. 1" },
+                { nis: "12528162", nama: "MUHAMAD FATIR ABI SYEKA", kelas: "X DKV. 1" },
+                { nis: "12528163", nama: "MUHAMAD HELMI WILDAN HABIIBI", kelas: "X DKV. 1" },
+                { nis: "12528176", nama: "MUHAMMAD AL DAFFI MAMBY", kelas: "X DKV. 1" },
+                { nis: "12528184", nama: "MUHAMMAD CAYSAR RAMADHAN", kelas: "X DKV. 1" },
+                { nis: "12528185", nama: "MUHAMMAD EVANDRA", kelas: "X DKV. 1" },
+                { nis: "12528198", nama: "MUHAMMAD RIFALDI", kelas: "X DKV. 1" },
+                { nis: "12528203", nama: "MUHAMMAD YUSUF SANWANI", kelas: "X DKV. 1" },
+                { nis: "12528224", nama: "NAUFAL VIYANDRA", kelas: "X DKV. 1" },
+                { nis: "12528250", nama: "OIFA NAIARA RACHMADI", kelas: "X DKV. 1" },
+                { nis: "12528255", nama: "PUTRA ILYASA", kelas: "X DKV. 1" },
+                { nis: "12528268", nama: "RAFKA ADITYA RAMADHAN", kelas: "X DKV. 1" },
+                { nis: "12528288", nama: "REINDRA NOVA MULYA", kelas: "X DKV. 1" },
+                { nis: "12528311", nama: "RIZKI EKA PRATAMA", kelas: "X DKV. 1" },
+                { nis: "12528361", nama: "SURYA HANIF PRANOTO", kelas: "X DKV. 1" },
+                { nis: "12528364", nama: "SYAH FAISHAL ZAKI", kelas: "X DKV. 1" },
+                { nis: "12528407", nama: "WILDA NADIYARAYA", kelas: "X DKV. 1" },
+                { nis: "12528412", nama: "YUSUF HIDAYATULLAH", kelas: "X DKV. 1" },
+                { nis: "12528417", nama: "ZAHRATUL ULYA", kelas: "X DKV. 1" },
+                { nis: "12527964", nama: "ANDAS AGUSTYA RAMADAN", kelas: "X DKV. 2" },
+                { nis: "12527972", nama: "ANGGIA ARMILADANI", kelas: "X DKV. 2" },
+                { nis: "12527987", nama: "ARZA RIEFKY FARDHIANSYAH", kelas: "X DKV. 2" },
+                { nis: "12527992", nama: "AULIA PUTRI", kelas: "X DKV. 2" },
+                { nis: "12527998", nama: "AZKA BAGUS ILHAM", kelas: "X DKV. 2" },
+                { nis: "12528003", nama: "BAYU ADITTYA", kelas: "X DKV. 2" },
+                { nis: "12528016", nama: "CHALISTA MEIR SITUMORANG", kelas: "X DKV. 2" },
+                { nis: "12528022", nama: "DANA HASANAH", kelas: "X DKV. 2" },
+                { nis: "12528028", nama: "DENIS ARDIAN", kelas: "X DKV. 2" },
+                { nis: "12528056", nama: "FACHRI REZA AL-SYAUQI", kelas: "X DKV. 2" },
+                { nis: "12528057", nama: "FADEN JULIAN AHMAD", kelas: "X DKV. 2" },
+                { nis: "12528065", nama: "FANY RAMADHANI", kelas: "X DKV. 2" },
+                { nis: "12528067", nama: "FAREL ADITIA", kelas: "X DKV. 2" },
+                { nis: "12528070", nama: "FATHIR ANDIKA RACHMAN", kelas: "X DKV. 2" },
+                { nis: "12528072", nama: "FEBRIYAN ADITYA JIMY", kelas: "X DKV. 2" },
+                { nis: "12528088", nama: "HAIKAL ALTAF BIANSYAH", kelas: "X DKV. 2" },
+                { nis: "12528106", nama: "INDA LAURA KASIH", kelas: "X DKV. 2" },
+                { nis: "12528118", nama: "KANZA AULIA SYAKIB", kelas: "X DKV. 2" },
+                { nis: "12528124", nama: "KEYZA RAFI RAMADHAN", kelas: "X DKV. 2" },
+                { nis: "12528133", nama: "KHOIRUL AZAM", kelas: "X DKV. 2" },
+                { nis: "12528192", nama: "MUHAMMAD FARRAS", kelas: "X DKV. 2" },
+                { nis: "12528199", nama: "MUHAMMAD RIZKI AMIRULLOH", kelas: "X DKV. 2" },
+                { nis: "12528269", nama: "RAFKA ARI PRATAMA", kelas: "X DKV. 2" },
+                { nis: "12528284", nama: "RAZIQ QIYAS MAHMUD", kelas: "X DKV. 2" },
+                { nis: "12528286", nama: "RAZKHA ALFIAN DEVAREZIY IRAWAN", kelas: "X DKV. 2" },
+                { nis: "12528301", nama: "RIFKI AWALUL RASYID", kelas: "X DKV. 2" },
+                { nis: "12528331", nama: "SARI BUNGA ANGGRAINI", kelas: "X DKV. 2" },
+                { nis: "12528380", nama: "TABRANI ENDAR", kelas: "X DKV. 2" },
+                { nis: "12528421", nama: "ZHAKI VERIN ALVIANO", kelas: "X DKV. 2" },
+                { nis: "12528422", nama: "ZHIDAN AFQARI ARIESETO", kelas: "X DKV. 2" },
+                { nis: "12527921", nama: "AFGHAN AL FADZRI", kelas: "X DKV. 3" },
+                { nis: "12527932", nama: "AISYAH", kelas: "X DKV. 3" },
+                { nis: "12527935", nama: "AJAY ADRIANSIAH", kelas: "X DKV. 3" },
+                { nis: "12527938", nama: "AKBAR ARYA CAKRA", kelas: "X DKV. 3" },
+                { nis: "12527942", nama: "ALFI KURNIA SAPUTRA", kelas: "X DKV. 3" },
+                { nis: "12527980", nama: "AQIFAH YUSFIRZHA NABAIL", kelas: "X DKV. 3" },
+                { nis: "12528012", nama: "CALLYSTA IBNATI HASANAH", kelas: "X DKV. 3" },
+                { nis: "12528041", nama: "DIMAS RISKY RAMADHAN", kelas: "X DKV. 3" },
+                { nis: "12528046", nama: "DZULQARNAIN AKBAR", kelas: "X DKV. 3" },
+                { nis: "12528047", nama: "EDELLIAWAN GIRI PRASETYO", kelas: "X DKV. 3" },
+                { nis: "12528049", nama: "EKY PUTRA FADHILLAH", kelas: "X DKV. 3" },
+                { nis: "12528071", nama: "FATHIR RHAYAN ALHUDOR", kelas: "X DKV. 3" },
+                { nis: "12528077", nama: "FRAZHEL DYMA SEPTIANO SIBAGARIANG", kelas: "X DKV. 3" },
+                { nis: "12528104", nama: "IBRAHIM GAZA VINO AL FARABY", kelas: "X DKV. 3" },
+                { nis: "12528112", nama: "ISSABEL ANGELIQUE ALTAFINI", kelas: "X DKV. 3" },
+                { nis: "12528115", nama: "JANEETRA SHAFIRA RETNO", kelas: "X DKV. 3" },
+                { nis: "12528130", nama: "KHARYSA DELIA PUTRI", kelas: "X DKV. 3" },
+                { nis: "12528152", nama: "MOCHAMMAD ARIANS AZZAM", kelas: "X DKV. 3" },
+                { nis: "12528159", nama: "MUHAMAD BAQI BILLAH", kelas: "X DKV. 3" },
+                { nis: "12528161", nama: "MUHAMAD FADLY ABDILLAH", kelas: "X DKV. 3" },
+                { nis: "12528169", nama: "MUHAMAD RIDHO RIZKI", kelas: "X DKV. 3" },
+                { nis: "12528179", nama: "MUHAMMAD ALFATH RIZZI SYIROTUN QHOIR", kelas: "X DKV. 3" },
+                { nis: "12528182", nama: "MUHAMMAD BAYU PERMANA", kelas: "X DKV. 3" },
+                { nis: "12528138", nama: "MUHAMMAD DWI NUROVAL", kelas: "X DKV. 3" },
+                { nis: "12528208", nama: "MUTIARA VERONIKA", kelas: "X DKV. 3" },
+                { nis: "12528240", nama: "NUR AZIZAH", kelas: "X DKV. 3" },
+                { nis: "12528241", nama: "NUR BINTANG JULIANTI", kelas: "X DKV. 3" },
+                { nis: "12528267", nama: "RAFFAEL SANDICKA  KETAREN", kelas: "X DKV. 3" },
+                { nis: "12528306", nama: "RIO CHANDRA SANJAYA", kelas: "X DKV. 3" },
+                { nis: "12528308", nama: "RISQI AGUNG SAPUTRA", kelas: "X DKV. 3" },
+                { nis: "12528325", nama: "SALMAN FIRMANSYAH", kelas: "X DKV. 3" },
+                { nis: "12528335", nama: "SATYA ALGHANI PRATAMA", kelas: "X DKV. 3" },
+                { nis: "12528420", nama: "ZENNY KHANZA PUTRI ERSINTA", kelas: "X DKV. 3" },
+                { nis: "12527950", nama: "ALMIRA RACHMI CHAIRUNNISA", kelas: "X FKK" },
+                { nis: "12527989", nama: "ASKHA ANINDYA", kelas: "X FKK" },
+                { nis: "12527994", nama: "AULIANI SAPUTRI", kelas: "X FKK" },
+                { nis: "12528007", nama: "BHIMA MAHESA WIJAYANTO", kelas: "X FKK" },
+                { nis: "12528050", nama: "ELANG NAZRIL ARIFIN", kelas: "X FKK" },
+                { nis: "12528062", nama: "FAIRUZ KHALISAH", kelas: "X FKK" },
+                { nis: "12528066", nama: "FARADISHA FEBRIANKA", kelas: "X FKK" },
+                { nis: "12528098", nama: "HELEN LAUREN ENJELLICA", kelas: "X FKK" },
+                { nis: "12528114", nama: "IZATUN NISA", kelas: "X FKK" },
+                { nis: "12528117", nama: "KANSA PUTRI MALIKA", kelas: "X FKK" },
+                { nis: "12528128", nama: "KHAIRATUL AZMI", kelas: "X FKK" },
+                { nis: "12528145", nama: "MAYTZA PUTRI CAMILAMADJID", kelas: "X FKK" },
+                { nis: "12528201", nama: "MUHAMMAD UMAR AL FAROUK HAFIDZAHULLAH", kelas: "X FKK" },
+                { nis: "12528210", nama: "NABIL BAGUS IRSYA WARDANA", kelas: "X FKK" },
+                { nis: "12528219", nama: "NAILA AURELLIA BILQIS", kelas: "X FKK" },
+                { nis: "12528226", nama: "NAURAH PUTRI MALIYA", kelas: "X FKK" },
+                { nis: "12528232", nama: "NIRMALA NINDAYAMA", kelas: "X FKK" },
+                { nis: "12528249", nama: "NURUL HASANAH", kelas: "X FKK" },
+                { nis: "12528273", nama: "RAIHANA CAMELIA PUTRI", kelas: "X FKK" },
+                { nis: "12528290", nama: "RENATA AULIA", kelas: "X FKK" },
+                { nis: "12528304", nama: "RIKA SEPVIARA", kelas: "X FKK" },
+                { nis: "12528322", nama: "SAHRA PUTRI NABILA", kelas: "X FKK" },
+                { nis: "12528341", nama: "SHAFA KIRANA SHABIRAH", kelas: "X FKK" },
+                { nis: "12528350", nama: "SIDNEY KINASIH MANIK", kelas: "X FKK" },
+                { nis: "12528369", nama: "SYALWA RISKIA ACHIR", kelas: "X FKK" },
+                { nis: "12528377", nama: "SYIFA RAHAYU MULIA SARI", kelas: "X FKK" },
+                { nis: "12528378", nama: "SYLVIA AULIA PUTRI", kelas: "X FKK" },
+                { nis: "12528400", nama: "VINA SETIANA", kelas: "X FKK" },
+                { nis: "12528401", nama: "VINDI ZAHRATUSSYIFA", kelas: "X FKK" },
+                { nis: "12528406", nama: "WIDYA FASYA RANI", kelas: "X FKK" },
+                { nis: "12527930", nama: "AIRA HANDAYANI", kelas: "X MP. 1" },
+                { nis: "12527937", nama: "AJI RAMADHAN", kelas: "X MP. 1" },
+                { nis: "12527953", nama: "ALYA ZAHROTUN NUPUS", kelas: "X MP. 1" },
+                { nis: "12527956", nama: "AMANDA JULIANTI", kelas: "X MP. 1" },
+                { nis: "12527959", nama: "AMELIFTA NURUL SYABANIA", kelas: "X MP. 1" },
+                { nis: "12527962", nama: "ANANDA KOERUNNISAH", kelas: "X MP. 1" },
+                { nis: "12527969", nama: "ANES SYAHIRA", kelas: "X MP. 1" },
+                { nis: "12527984", nama: "ARSYLA PUTRI MAJMINA HUSNA", kelas: "X MP. 1" },
+                { nis: "12527991", nama: "AUDY AULIA ARWENITHA", kelas: "X MP. 1" },
+                { nis: "12528011", nama: "BUNGA ERYANI SUPARDI", kelas: "X MP. 1" },
+                { nis: "12528013", nama: "CARISSA KHUSNUL CAMILLAH", kelas: "X MP. 1" },
+                { nis: "12528017", nama: "CHARISA APRILI YANTO", kelas: "X MP. 1" },
+                { nis: "12528032", nama: "DESI DARA MAHARANI", kelas: "X MP. 1" },
+                { nis: "12528043", nama: "DINDA RAMADANI", kelas: "X MP. 1" },
+                { nis: "12528044", nama: "DINDA SIFA FAUZIAH", kelas: "X MP. 1" },
+                { nis: "12528063", nama: "FAIZATUS SHOLEHA", kelas: "X MP. 1" },
+                { nis: "12528075", nama: "FIRA ZASKIA HIDAYAH", kelas: "X MP. 1" },
+                { nis: "12528096", nama: "HAVIZAH INDAHSARI", kelas: "X MP. 1" },
+                { nis: "12528100", nama: "HERDIANA AGUS TINA", kelas: "X MP. 1" },
+                { nis: "12528129", nama: "KHAIRUNISSA NABILATUS SALAAMAH", kelas: "X MP. 1" },
+                { nis: "12528135", nama: "LATISA FATHIARI", kelas: "X MP. 1" },
+                { nis: "12528155", nama: "MOHAMMAD FAHRI", kelas: "X MP. 1" },
+                { nis: "12528183", nama: "MUHAMMAD BILAL ALHAFIZH", kelas: "X MP. 1" },
+                { nis: "12528218", nama: "NAILA APRILIA", kelas: "X MP. 1" },
+                { nis: "12528230", nama: "NAZWA ESA ANZANI", kelas: "X MP. 1" },
+                { nis: "12528235", nama: "NOVIA RIA", kelas: "X MP. 1" },
+                { nis: "12528238", nama: "NUR AFNI MAULIDA", kelas: "X MP. 1" },
+                { nis: "12528299", nama: "RIDWAN ISMAIL", kelas: "X MP. 1" },
+                { nis: "12528314", nama: "RIZKY HANDAYANI", kelas: "X MP. 1" },
+                { nis: "12528324", nama: "SALMA NURAINI", kelas: "X MP. 1" },
+                { nis: "12528332", nama: "SARTIKA FEBRIYANTI", kelas: "X MP. 1" },
+                { nis: "12528337", nama: "SAZKIA APRILIA MEGA", kelas: "X MP. 1" },
+                { nis: "12528363", nama: "SYAFA AULIA", kelas: "X MP. 1" },
+                { nis: "12528385", nama: "TIARA ANGGRAINI", kelas: "X MP. 1" },
+                { nis: "12528386", nama: "TIARA AUDYA RAMADHANI", kelas: "X MP. 1" },
+                { nis: "12528388", nama: "TIKA RISMA PUTRI", kelas: "X MP. 1" },
+                { nis: "12527916", nama: "ACHWA ANISSA", kelas: "X MP. 2" },
+                { nis: "12527920", nama: "AFDUL RASYID AL ANSORI", kelas: "X MP. 2" },
+                { nis: "12527955", nama: "AMANDA CHIKA CLAUDYA UTAMI", kelas: "X MP. 2" },
+                { nis: "12527970", nama: "ANGEL LIANTI", kelas: "X MP. 2" },
+                { nis: "12527986", nama: "ARYA MARCELLO PRATAMA", kelas: "X MP. 2" },
+                { nis: "12527999", nama: "AZKA NURUL HUSNA", kelas: "X MP. 2" },
+                { nis: "12528027", nama: "DEIGO FIRDIAWAN", kelas: "X MP. 2" },
+                { nis: "12528079", nama: "GINA KARAINA", kelas: "X MP. 2" },
+                { nis: "12528109", nama: "INTAN MAULANI", kelas: "X MP. 2" },
+                { nis: "12528137", nama: "LUTFIANA SALSABILLA", kelas: "X MP. 2" },
+                { nis: "12528141", nama: "MAHMUDA RISDA", kelas: "X MP. 2" },
+                { nis: "12528147", nama: "MEISYA RIVANY TAMPUBOLON", kelas: "X MP. 2" },
+                { nis: "12528150", nama: "MILA MAWADAH", kelas: "X MP. 2" },
+                { nis: "12528191", nama: "MUHAMMAD FARHAN NUR INSAN", kelas: "X MP. 2" },
+                { nis: "12528205", nama: "MUTIARA ANNISA", kelas: "X MP. 2" },
+                { nis: "12528206", nama: "MUTIARA HAFITRIA NINGSIH", kelas: "X MP. 2" },
+                { nis: "12528209", nama: "NABELLA RATU VERIN", kelas: "X MP. 2" },
+                { nis: "12528216", nama: "NAESYA FAUZIYAH", kelas: "X MP. 2" },
+                { nis: "12528237", nama: "NUR AFIFAH", kelas: "X MP. 2" },
+                { nis: "12528247", nama: "NURHAFIZAH", kelas: "X MP. 2" },
+                { nis: "12528283", nama: "RAYNA PUTRI RAMADHANI", kelas: "X MP. 2" },
+                { nis: "12528287", nama: "REA ARIANA", kelas: "X MP. 2" },
+                { nis: "12528316", nama: "SABRINA AJALIA PUTRI", kelas: "X MP. 2" },
+                { nis: "12528327", nama: "SALSABILA BILKIS", kelas: "X MP. 2" },
+                { nis: "12528344", nama: "SHALOM ESTHER ZEFANYA", kelas: "X MP. 2" },
+                { nis: "12528354", nama: "SITI SALWA FADYAH", kelas: "X MP. 2" },
+                { nis: "12528355", nama: "SIVA HADI SAPUTRI", kelas: "X MP. 2" },
+                { nis: "12528362", nama: "SYABILA KHAIRUNISA", kelas: "X MP. 2" },
+                { nis: "12528382", nama: "TARI TRIAS FITRIASARI", kelas: "X MP. 2" },
+                { nis: "12528384", nama: "TIA RIZKITA RAMADHANI", kelas: "X MP. 2" },
+                { nis: "12528390", nama: "TRI ARUM GUSTININGSIH", kelas: "X MP. 2" },
+                { nis: "12528413", nama: "ZAHRA MARISYA", kelas: "X MP. 2" },
+                { nis: "12528415", nama: "ZAHRA OKTAVIANKA", kelas: "X MP. 2" },
+                { nis: "12527926", nama: "AHNA AEIYNA SYAFA", kelas: "X MP. 3" },
+                { nis: "12527927", nama: "AIDA RAHMAH SAFITRI", kelas: "X MP. 3" },
+                { nis: "12527944", nama: "ALFIATUL KHASANAH", kelas: "X MP. 3" },
+                { nis: "12527947", nama: "ALIF NUR BENZAR", kelas: "X MP. 3" },
+                { nis: "12527957", nama: "AMANDAH KHAIRUNISA", kelas: "X MP. 3" },
+                { nis: "12527963", nama: "ANASTASYA JULIA PUTRI", kelas: "X MP. 3" },
+                { nis: "12527983", nama: "ARFIKA KHALIFAH", kelas: "X MP. 3" },
+                { nis: "12527993", nama: "AULIA PUTRI RAMADHANI", kelas: "X MP. 3" },
+                { nis: "12528021", nama: "CINTA NIKITA", kelas: "X MP. 3" },
+                { nis: "12528023", nama: "DAVANI AULIA SIREGAR", kelas: "X MP. 3" },
+                { nis: "12528024", nama: "DAVINA CLAUDIA SIREGAR", kelas: "X MP. 3" },
+                { nis: "12528026", nama: "DEBY ATICA PUTRI", kelas: "X MP. 3" },
+                { nis: "12528034", nama: "DESTI KHOIRUL NAFI'AH", kelas: "X MP. 3" },
+                { nis: "12528064", nama: "FANI WENDI GUSMAN", kelas: "X MP. 3" },
+                { nis: "12528078", nama: "GIBRAN WAHYU JUNIAR", kelas: "X MP. 3" },
+                { nis: "12528103", nama: "HUMAIRA REZKI MILIKO", kelas: "X MP. 3" },
+                { nis: "12528428", nama: "KARTIKA ANGGRAINI", kelas: "X MP. 3" },
+                { nis: "12528121", nama: "KELVIN JOSEPH IMMANUEL SIMORANGKIR", kelas: "X MP. 3" },
+                { nis: "12528211", nama: "NABILA AISHA WARDANI", kelas: "X MP. 3" },
+                { nis: "12528212", nama: "NABILA PUTRI AULIA SANJAYA", kelas: "X MP. 3" },
+                { nis: "12528220", nama: "NAILUL ISTIANAH", kelas: "X MP. 3" },
+                { nis: "12528239", nama: "NUR ALVIA SAFITRI", kelas: "X MP. 3" },
+                { nis: "12528253", nama: "OZORA MARLEY UNIAONE", kelas: "X MP. 3" },
+                { nis: "12528307", nama: "RISMA MUTIARA", kelas: "X MP. 3" },
+                { nis: "12528315", nama: "ROJAA FAUZIYYA", kelas: "X MP. 3" },
+                { nis: "12528339", nama: "SEKAR NABILA", kelas: "X MP. 3" },
+                { nis: "12528365", nama: "SYAHDAH DEAN NENDITIA", kelas: "X MP. 3" },
+                { nis: "12528391", nama: "TRI AYU LESTARI", kelas: "X MP. 3" },
+                { nis: "12528393", nama: "VALENCIA SINAGA", kelas: "X MP. 3" },
+                { nis: "12528394", nama: "VALENSIA PEBIKINA PERANGIN ANGIN", kelas: "X MP. 3" },
+                { nis: "12528402", nama: "VINKA ZEL AURORA", kelas: "X MP. 3" },
+                { nis: "12528408", nama: "WINDI HAENIFAH", kelas: "X MP. 3" },
+                { nis: "12527924", nama: "AHMAD ALFAHRIZI", kelas: "X MP. 4" },
+                { nis: "12528001", nama: "AZRIEL ADAM MUHAROM", kelas: "X MP. 4" },
+                { nis: "12528019", nama: "CHIARA ALIKA RAISSA", kelas: "X MP. 4" },
+                { nis: "12528042", nama: "DINDA NUR AULIA", kelas: "X MP. 4" },
+                { nis: "12528045", nama: "DISTI", kelas: "X MP. 4" },
+                { nis: "12528080", nama: "GINA TRI SAPUTRI", kelas: "X MP. 4" },
+                { nis: "12528092", nama: "HANUNG PUTRA SETIAWAN", kelas: "X MP. 4" },
+                { nis: "12528099", nama: "HENDRA HERMAWAN", kelas: "X MP. 4" },
+                { nis: "12528113", nama: "IVEN TUBAGUS", kelas: "X MP. 4" },
+                { nis: "12528123", nama: "KEYZA APRILIA", kelas: "X MP. 4" },
+                { nis: "12528146", nama: "MEISYA RISMA RAHMADANI", kelas: "X MP. 4" },
+                { nis: "12528149", nama: "MIFTAHUSSOLIHAH", kelas: "X MP. 4" },
+                { nis: "12528200", nama: "MUHAMMAD SYAHRIANDA", kelas: "X MP. 4" },
+                { nis: "12528225", nama: "NAURA AULIA", kelas: "X MP. 4" },
+                { nis: "12528231", nama: "NINA RAHMA DINI", kelas: "X MP. 4" },
+                { nis: "12528236", nama: "NOVITA SARI", kelas: "X MP. 4" },
+                { nis: "12528243", nama: "NUR HALIFAH", kelas: "X MP. 4" },
+                { nis: "12528248", nama: "NURUL DANIA", kelas: "X MP. 4" },
+                { nis: "12528259", nama: "PUTRI SEPTIANI", kelas: "X MP. 4" },
+                { nis: "12528261", nama: "RADHISTY PUTRI SAVILLA", kelas: "X MP. 4" },
+                { nis: "12528280", nama: "RAMANDHA PANGESTU", kelas: "X MP. 4" },
+                { nis: "12528294", nama: "REVA ANNISA ANWAR", kelas: "X MP. 4" },
+                { nis: "12528295", nama: "REZKY RAMADHAN", kelas: "X MP. 4" },
+                { nis: "12528321", nama: "SAFIRA AMANDA AULIA", kelas: "X MP. 4" },
+                { nis: "12528328", nama: "SALSABILA RAHMA FITRIA", kelas: "X MP. 4" },
+                { nis: "12528338", nama: "SEFTIA RAMADANI RAYHADY", kelas: "X MP. 4" },
+                { nis: "12528345", nama: "SHANTY NURHASANAH ANDIENISTY", kelas: "X MP. 4" },
+                { nis: "12528346", nama: "SHAREEN RIHANNA SUTARNO", kelas: "X MP. 4" },
+                { nis: "12528349", nama: "SHYILA NUR RAHMAH", kelas: "X MP. 4" },
+                { nis: "12528351", nama: "SILVAH HERLIKA", kelas: "X MP. 4" },
+                { nis: "12528399", nama: "VIANKA LAURELLY", kelas: "X MP. 4" },
+                { nis: "12528403", nama: "VIONA HAYATUN NUFUS", kelas: "X MP. 4" },
+                { nis: "12528409", nama: "WIRAWAN DANU WIDIANTORO", kelas: "X MP. 4" },
+                { nis: "12528425", nama: "ZITKA RAMADANIA", kelas: "X MP. 4" },
+                { nis: "12527909", nama: "ABDUL GOFUR", kelas: "X PM. 1" },
+                { nis: "12527915", nama: "ACHMAD SYABIL", kelas: "X PM. 1" },
+                { nis: "12527923", nama: "AGUS MAULANA", kelas: "X PM. 1" },
+                { nis: "12527946", nama: "ALIF IKHYA ULUMUDIN", kelas: "X PM. 1" },
+                { nis: "12527966", nama: "ANDIN AQIILAH PUTRI", kelas: "X PM. 1" },
+                { nis: "12527968", nama: "ANDRA MAULANA", kelas: "X PM. 1" },
+                { nis: "12527996", nama: "AURA GLADISA PUTRI", kelas: "X PM. 1" },
+                { nis: "12528029", nama: "DENIS AURELLIA", kelas: "X PM. 1" },
+                { nis: "12528055", nama: "FACHRI MAULANA ALI", kelas: "X PM. 1" },
+                { nis: "12528073", nama: "FERDYANSYAH RAGIL SAPUTRA", kelas: "X PM. 1" },
+                { nis: "12528126", nama: "KHAIRA GHENDIS ARYANTI", kelas: "X PM. 1" },
+                { nis: "12528134", nama: "KYARA MAULIDA ANJALYA", kelas: "X PM. 1" },
+                { nis: "12528154", nama: "MOHAMAD RAKA WIRYA", kelas: "X PM. 1" },
+                { nis: "12528158", nama: "MUHAMAD AZRIL", kelas: "X PM. 1" },
+                { nis: "12528165", nama: "MUHAMAD HILMI WALIYUDIN", kelas: "X PM. 1" },
+                { nis: "12528172", nama: "MUHAMAD RIZKI ADITIA SAPUTRA", kelas: "X PM. 1" },
+                { nis: "12528175", nama: "MUHAMAD ZIKRI ALGIFARI", kelas: "X PM. 1" },
+                { nis: "12528177", nama: "MUHAMMAD ALDIANSYAH", kelas: "X PM. 1" },
+                { nis: "12528193", nama: "MUHAMMAD FIRMANSYAH", kelas: "X PM. 1" },
+                { nis: "12528194", nama: "MUHAMMAD ILHAM MUSAKIB", kelas: "X PM. 1" },
+                { nis: "12528202", nama: "MUHAMMAD WILDAN AULIA", kelas: "X PM. 1" },
+                { nis: "12528214", nama: "NADIA ENDITA WIRYAWAN", kelas: "X PM. 1" },
+                { nis: "12528215", nama: "NADZLA HELMALIA FATIKHA", kelas: "X PM. 1" },
+                { nis: "12528258", nama: "PUTRI NAELA PERMATASARI", kelas: "X PM. 1" },
+                { nis: "12528260", nama: "PUTRI SOFIATUN", kelas: "X PM. 1" },
+                { nis: "12528266", nama: "RAFFA ADITYA PURNAMA", kelas: "X PM. 1" },
+                { nis: "12528282", nama: "RAYAN PRATAMA", kelas: "X PM. 1" },
+                { nis: "12528291", nama: "RENO KURNIASIN", kelas: "X PM. 1" },
+                { nis: "12528310", nama: "RIZA BADRUDIN AHMAD", kelas: "X PM. 1" },
+                { nis: "12528336", nama: "SATYA OLIVIA", kelas: "X PM. 1" },
+                { nis: "12528366", nama: "SYAHDAN MUHAMMAD OKTAZAMAIEN", kelas: "X PM. 1" },
+                { nis: "12528368", nama: "SYAKIRA NURII AKMAL", kelas: "X PM. 1" },
+                { nis: "12528371", nama: "SYARIF MAULANA AL HAKIM", kelas: "X PM. 1" },
+                { nis: "12528397", nama: "VELA AULIA", kelas: "X PM. 1" },
+                { nis: "12527917", nama: "ADAM RENU SAPUTRA", kelas: "X PM. 2" },
+                { nis: "12527939", nama: "AKBAR PUTRA FEBRIANTO", kelas: "X PM. 2" },
+                { nis: "12527951", nama: "ALVAN AGHITS", kelas: "X PM. 2" },
+                { nis: "12527982", nama: "ARDAN HIDAYAT", kelas: "X PM. 2" },
+                { nis: "12528008", nama: "BINTANG AULIA", kelas: "X PM. 2" },
+                { nis: "12528033", nama: "DESMAN NATA NAEL LOMBU", kelas: "X PM. 2" },
+                { nis: "12528052", nama: "ERYAN MARCH TAUFIQ", kelas: "X PM. 2" },
+                { nis: "12528058", nama: "FADILAH SYARIF", kelas: "X PM. 2" },
+                { nis: "12528060", nama: "FAHLEVISYAH KOMARUDIN", kelas: "X PM. 2" },
+                { nis: "12528069", nama: "FATHAN ALMUGHNIY", kelas: "X PM. 2" },
+                { nis: "12528082", nama: "GUNTUR BAIS ARDIAN PRATAMA", kelas: "X PM. 2" },
+                { nis: "12528083", nama: "HABIBI DZAKHWAN", kelas: "X PM. 2" },
+                { nis: "12528084", nama: "HAFIEZ HITIRAM", kelas: "X PM. 2" },
+                { nis: "12528087", nama: "HAGEL ARYONI", kelas: "X PM. 2" },
+                { nis: "12528095", nama: "HATTA TARDO", kelas: "X PM. 2" },
+                { nis: "12528160", nama: "MUHAMAD BUSTARI RAMADHAN", kelas: "X PM. 2" },
+                { nis: "12528174", nama: "MUHAMAD WISNU", kelas: "X PM. 2" },
+                { nis: "12528180", nama: "MUHAMMAD ALFIAN", kelas: "X PM. 2" },
+                { nis: "12528190", nama: "MUHAMMAD FAHRI RAMADHAN", kelas: "X PM. 2" },
+                { nis: "12528196", nama: "MUHAMMAD RADITYA", kelas: "X PM. 2" },
+                { nis: "12528204", nama: "MUSYAFA ALFARIZI", kelas: "X PM. 2" },
+                { nis: "12528254", nama: "PITRI YANI", kelas: "X PM. 2" },
+                { nis: "12528263", nama: "RADITYAN JULIANTO PRATOMO", kelas: "X PM. 2" },
+                { nis: "12528264", nama: "RAFA ADITIA RAMDANI", kelas: "X PM. 2" },
+                { nis: "12528278", nama: "RAKA WIRGIAWAN MAULANA", kelas: "X PM. 2" },
+                { nis: "12528292", nama: "RENU ILFAZ RESDIAWAN", kelas: "X PM. 2" },
+                { nis: "12528293", nama: "RESFA NANDYA WATI", kelas: "X PM. 2" },
+                { nis: "12528303", nama: "RIKA AMELIA", kelas: "X PM. 2" },
+                { nis: "12528309", nama: "RISTONA TEGUH SALAVIA", kelas: "X PM. 2" },
+                { nis: "12528312", nama: "RIZKY ADITYA PUTRA", kelas: "X PM. 2" },
+                { nis: "12528319", nama: "SAFA JULI ADZKIA", kelas: "X PM. 2" },
+                { nis: "12528330", nama: "SANTY AGUSTINA", kelas: "X PM. 2" },
+                { nis: "12528343", nama: "SHALLU RAFFA SALLY", kelas: "X PM. 2" },
+                { nis: "12528356", nama: "SOPHIE MANISHA", kelas: "X PM. 2" },
+                { nis: "12528419", nama: "ZASKIA IZZAFATHUL JANNAH", kelas: "X PM. 2" },
+                { nis: "12527918", nama: "ADINDA OKTAVIA", kelas: "X PM. 3" },
+                { nis: "12527922", nama: "AFNER M. NAWIPA", kelas: "X PM. 3" },
+                { nis: "12527940", nama: "ALDIMASYA ARGYANDANA", kelas: "X PM. 3" },
+                { nis: "12527948", nama: "ALISSYA NUR OKTAVIANI", kelas: "X PM. 3" },
+                { nis: "12527949", nama: "ALISYA MAHARANI SAFITRI", kelas: "X PM. 3" },
+                { nis: "12528010", nama: "BUNGA AULIA", kelas: "X PM. 3" },
+                { nis: "12528020", nama: "CHRISTOPER DANIEL TAMPAKE", kelas: "X PM. 3" },
+                { nis: "12528051", nama: "ERLAN NURSY", kelas: "X PM. 3" },
+                { nis: "12528068", nama: "FASCAL FAHDINAL MARTI PUTIN", kelas: "X PM. 3" },
+                { nis: "12528081", nama: "GISELLA TESALONIKA ELEORA", kelas: "X PM. 3" },
+                { nis: "12528090", nama: "HALIZA", kelas: "X PM. 3" },
+                { nis: "12528116", nama: "JASON AIRES YUNIOR", kelas: "X PM. 3" },
+                { nis: "12528139", nama: "M. RAFA ALFIAN", kelas: "X PM. 3" },
+                { nis: "12528142", nama: "MARCHELLO HENDRIK HUWAE", kelas: "X PM. 3" },
+                { nis: "12528156", nama: "MUHAMAD ALI RAMDANI", kelas: "X PM. 3" },
+                { nis: "12528167", nama: "MUHAMAD REZKI ADITIYA", kelas: "X PM. 3" },
+                { nis: "12528168", nama: "MUHAMAD RIDHO", kelas: "X PM. 3" },
+                { nis: "12528170", nama: "MUHAMAD RIDWAN", kelas: "X PM. 3" },
+                { nis: "12528171", nama: "MUHAMAD RIDZKI ALDIANSYAH", kelas: "X PM. 3" },
+                { nis: "12528181", nama: "MUHAMMAD AZKA PUTRA HELYANDRI", kelas: "X PM. 3" },
+                { nis: "12528188", nama: "MUHAMMAD FADLAN RIZKI", kelas: "X PM. 3" },
+                { nis: "12528195", nama: "MUHAMMAD KHAIRUL IRSYAD", kelas: "X PM. 3" },
+                { nis: "12528251", nama: "OKTA FITRIANI", kelas: "X PM. 3" },
+                { nis: "12528265", nama: "RAFA SIRAJ SAHLAN", kelas: "X PM. 3" },
+                { nis: "12528270", nama: "RAFKA JULIANSYAH", kelas: "X PM. 3" },
+                { nis: "12528277", nama: "RAJA PUTRA ISYA'BAN", kelas: "X PM. 3" },
+                { nis: "12528279", nama: "RAMMA PUTRA PRATAMA", kelas: "X PM. 3" },
+                { nis: "12528285", nama: "RAZKA ALFIANSYAH", kelas: "X PM. 3" },
+                { nis: "12528298", nama: "RIDO SAPUTRA", kelas: "X PM. 3" },
+                { nis: "12528317", nama: "SABRINAH AZ- ZAHRA", kelas: "X PM. 3" },
+                { nis: "12528360", nama: "SUNDARI SEPTIANA RAMADANI", kelas: "X PM. 3" },
+                { nis: "12528370", nama: "SYAMIL NAF'AN ALROCHIM", kelas: "X PM. 3" },
+                { nis: "12528383", nama: "TAZKIYATUN NUFUS", kelas: "X PM. 3" },
+                { nis: "12528387", nama: "TIARA PRATAMA GIANINGSIH", kelas: "X PM. 3" },
+                { nis: "12527908", nama: "ABDUL AZIZ IBTIHAJ", kelas: "X PM. 4" },
+                { nis: "12527910", nama: "ABDUL RAAFI JASRIKEL", kelas: "X PM. 4" },
+                { nis: "12527913", nama: "ABIZAILUBAID HAUDA", kelas: "X PM. 4" },
+                { nis: "12527914", nama: "ABYAN MUHAMMAD SAPUTRA", kelas: "X PM. 4" },
+                { nis: "12527943", nama: "ALFIAN MAULANA WIJAKSONO", kelas: "X PM. 4" },
+                { nis: "12527988", nama: "ASAFIYA AIDA FITRI", kelas: "X PM. 4" },
+                { nis: "12528002", nama: "BARESI NOUVAN HIDAYAT", kelas: "X PM. 4" },
+                { nis: "12528040", nama: "DIMAS PRATAMA PUTRA", kelas: "X PM. 4" },
+                { nis: "12528059", nama: "FADILLAH NOPENDRA", kelas: "X PM. 4" },
+                { nis: "12528074", nama: "FIKRI SAPUTRA", kelas: "X PM. 4" },
+                { nis: "12528136", nama: "LUTFHI NAZHIF FITRATULLOH", kelas: "X PM. 4" },
+                { nis: "12528153", nama: "MOCHAMMAD FAIZ HABIBIE", kelas: "X PM. 4" },
+                { nis: "12528173", nama: "MUHAMAD TAUFAN", kelas: "X PM. 4" },
+                { nis: "12528186", nama: "MUHAMMAD FACHRI FIRDAUS", kelas: "X PM. 4" },
+                { nis: "12528197", nama: "MUHAMMAD RAFHA GUSTIAWAN", kelas: "X PM. 4" },
+                { nis: "12528229", nama: "NAZRIEL KURNIAWAN", kelas: "X PM. 4" },
+                { nis: "12528246", nama: "NURAINI", kelas: "X PM. 4" },
+                { nis: "12528281", nama: "RANIH", kelas: "X PM. 4" },
+                { nis: "12528297", nama: "RIANTI SUKMA DEWI", kelas: "X PM. 4" },
+                { nis: "12528300", nama: "RIFKA ANINDIA RIZKI", kelas: "X PM. 4" },
+                { nis: "12528302", nama: "RIFKY AHMAD FAHREZI", kelas: "X PM. 4" },
+                { nis: "12528323", nama: "SALMA NAFIAH", kelas: "X PM. 4" },
+                { nis: "12528326", nama: "SALSA BILA APRILIANI KORWA", kelas: "X PM. 4" },
+                { nis: "12528334", nama: "SATRIA SETIAWAN", kelas: "X PM. 4" },
+                { nis: "12528342", nama: "SHAFA MELIYANTI", kelas: "X PM. 4" },
+                { nis: "12528375", nama: "SYAZKIA NURFAIZAH", kelas: "X PM. 4" },
+                { nis: "12528398", nama: "VERO VERONA", kelas: "X PM. 4" },
+                { nis: "12528418", nama: "ZAKY MAULANA", kelas: "X PM. 4" },
+                { nis: "12427299", nama: "ALZENA XANTENA TUKLOY", kelas: "XI AKC. 1" },
+                { nis: "12427302", nama: "AMIRATUL BANAT AL ISLAMIYAH", kelas: "XI AKC. 1" },
+                { nis: "12427322", nama: "APRILIA BINTANG PRATIWI", kelas: "XI AKC. 1" },
+                { nis: "12427385", nama: "DARA KAMELIA", kelas: "XI AKC. 1" },
+                { nis: "22527906", nama: "HAURA PUTRI FAJARINA", kelas: "XI AKC. 1" },
+                { nis: "12427483", nama: "HULWATUN KASANAH", kelas: "XI AKC. 1" },
+                { nis: "12427512", nama: "JULIANA PINGKI", kelas: "XI AKC. 1" },
+                { nis: "12427526", nama: "KAYLA WIDI LUNA SYAFA", kelas: "XI AKC. 1" },
+                { nis: "12427540", nama: "KHAIRUNISA AZAHRA", kelas: "XI AKC. 1" },
+                { nis: "12427547", nama: "KHESYA PUTRI AZ ZAHRA", kelas: "XI AKC. 1" },
+                { nis: "12427559", nama: "LINTANG MADHA NUSANTARA", kelas: "XI AKC. 1" },
+                { nis: "12427577", nama: "MAULIDYA", kelas: "XI AKC. 1" },
+                { nis: "12427582", nama: "MEIDIAZ AYU NITIA", kelas: "XI AKC. 1" },
+                { nis: "12427651", nama: "MUHAMMAD RIDHO", kelas: "XI AKC. 1" },
+                { nis: "12427673", nama: "NADINE TABITHA", kelas: "XI AKC. 1" },
+                { nis: "12427678", nama: "NAILAH ABIYYAH", kelas: "XI AKC. 1" },
+                { nis: "12427691", nama: "NAZWA GHINA AULIA", kelas: "XI AKC. 1" },
+                { nis: "12427763", nama: "REVANA D'VICIO CONCEVA", kelas: "XI AKC. 1" },
+                { nis: "12427781", nama: "SABRINA CHAIRUNISA", kelas: "XI AKC. 1" },
+                { nis: "12427782", nama: "SABRINA RAYSA ASTARI", kelas: "XI AKC. 1" },
+                { nis: "12427791", nama: "SALWA HANIFAH", kelas: "XI AKC. 1" },
+                { nis: "12427814", nama: "SHAVIRA MAHARANI", kelas: "XI AKC. 1" },
+                { nis: "12427823", nama: "SISKA SEPTIA GOOD", kelas: "XI AKC. 1" },
+                { nis: "12427829", nama: "SITI SHALWAH NUR 'AINUN", kelas: "XI AKC. 1" },
+                { nis: "12427880", nama: "YAUMILIA SAL SABILLA", kelas: "XI AKC. 1" },
+                { nis: "12427273", nama: "AISYAH Q'ANDARA", kelas: "XI AKC. 2" },
+                { nis: "12427308", nama: "ANGGRAINI RAHAYU WAHYUDIN", kelas: "XI AKC. 2" },
+                { nis: "12427396", nama: "DESHINTA ZULFA AULIA", kelas: "XI AKC. 2" },
+                { nis: "12427403", nama: "DEWI SARTIKA", kelas: "XI AKC. 2" },
+                { nis: "12427412", nama: "DINDA PUTRI ARIESTA", kelas: "XI AKC. 2" },
+                { nis: "12427434", nama: "FALASYIFA ARYANI", kelas: "XI AKC. 2" },
+                { nis: "12427466", nama: "GITA GUTAWA", kelas: "XI AKC. 2" },
+                { nis: "12427508", nama: "JIHAN AULIA WIJAYA", kelas: "XI AKC. 2" },
+                { nis: "12427521", nama: "KARLINA PUTRI", kelas: "XI AKC. 2" },
+                { nis: "12427523", nama: "KAYLA GUSYANA", kelas: "XI AKC. 2" },
+                { nis: "12427531", nama: "KESYAH FARHANA", kelas: "XI AKC. 2" },
+                { nis: "12427539", nama: "KEYSHA ALMALIKA ARIFIN", kelas: "XI AKC. 2" },
+                { nis: "12427544", nama: "KHANZA RIZQI FAKHIRA", kelas: "XI AKC. 2" },
+                { nis: "12427557", nama: "LILIS DEVITA ANGGRAENI", kelas: "XI AKC. 2" },
+                { nis: "12427579", nama: "MAYA APRILIA", kelas: "XI AKC. 2" },
+                { nis: "12427587", nama: "MEYDA MIFFTAHUNISSA", kelas: "XI AKC. 2" },
+                { nis: "12427662", nama: "MUTIARA DYTA", kelas: "XI AKC. 2" },
+                { nis: "12427664", nama: "NABILA ALYA MAHMUDAH", kelas: "XI AKC. 2" },
+                { nis: "12427682", nama: "NATASYA ANANDA PUTRI", kelas: "XI AKC. 2" },
+                { nis: "12427706", nama: "NUR ALIKA RAHMAWATI", kelas: "XI AKC. 2" },
+                { nis: "12427707", nama: "NUR CAHYANTI", kelas: "XI AKC. 2" },
+                { nis: "12427729", nama: "QORI AZMI KHOLIK", kelas: "XI AKC. 2" },
+                { nis: "12427757", nama: "REGINA APRIL LIANI", kelas: "XI AKC. 2" },
+                { nis: "12427843", nama: "SYARIFAH SEPTIANA HARNOKO", kelas: "XI AKC. 2" },
+                { nis: "12427845", nama: "SYIFA AS SYAHIDA", kelas: "XI AKC. 2" },
+                { nis: "12427261", nama: "AFIFATUNAPISAH", kelas: "XI AKC. 3" },
+                { nis: "12427298", nama: "ALYSSA FAIZA SAHRANDI", kelas: "XI AKC. 3" },
+                { nis: "12427326", nama: "AQUINI LUNETA TABINA", kelas: "XI AKC. 3" },
+                { nis: "12427334", nama: "ASYAQIAH INDRIANI", kelas: "XI AKC. 3" },
+                { nis: "12427360", nama: "BARA'ATUL ADZRA MAULIDA", kelas: "XI AKC. 3" },
+                { nis: "12427404", nama: "DEWI SITI AISYAH", kelas: "XI AKC. 3" },
+                { nis: "12427408", nama: "DIAN NURHASANAH", kelas: "XI AKC. 3" },
+                { nis: "12427452", nama: "FITANIA SALSABILA PUTRI", kelas: "XI AKC. 3" },
+                { nis: "12427514", nama: "KAISARA KALEELA AZKA", kelas: "XI AKC. 3" },
+                { nis: "12427536", nama: "KEYNIA HANUM", kelas: "XI AKC. 3" },
+                { nis: "12427713", nama: "NURISYA SYAKILA PUTRI", kelas: "XI AKC. 3" },
+                { nis: "12427714", nama: "NURLAELA FUZYA RAMADHANI", kelas: "XI AKC. 3" },
+                { nis: "12427728", nama: "PUTRI RIZQI AMELIA", kelas: "XI AKC. 3" },
+                { nis: "12427796", nama: "SARAH MATILDA", kelas: "XI AKC. 3" },
+                { nis: "12427801", nama: "SAVINA RAMADHANI THUKUL", kelas: "XI AKC. 3" },
+                { nis: "12427809", nama: "SEPTI SRI HARIANI", kelas: "XI AKC. 3" },
+                { nis: "12427825", nama: "SITI AMALIA ARDINA", kelas: "XI AKC. 3" },
+                { nis: "12427837", nama: "SYAFIRA KHIRANIA", kelas: "XI AKC. 3" },
+                { nis: "12427841", nama: "SYAOLA NUR KHAYATIN", kelas: "XI AKC. 3" },
+                { nis: "12427857", nama: "THALITA ADHIA FITRI", kelas: "XI AKC. 3" },
+                { nis: "12427858", nama: "THESSA NOVELISA", kelas: "XI AKC. 3" },
+                { nis: "12427862", nama: "TIARA ZALSABILA HUTAJULU", kelas: "XI AKC. 3" },
+                { nis: "12427894", nama: "ZALFA KHANZA AL-MALIHAH", kelas: "XI AKC. 3" },
+                { nis: "12427896", nama: "ZASKIA AULIA ABDILLAH", kelas: "XI AKC. 3" },
+                { nis: "12427247", nama: "ADELIA RIZKIA PUTRI", kelas: "XI AKL. 1" },
+                { nis: "12427278", nama: "AL ZAHFRAN AFIF FARADZAN", kelas: "XI AKL. 1" },
+                { nis: "12427284", nama: "ALIF ALDIYANSYAH", kelas: "XI AKL. 1" },
+                { nis: "12427291", nama: "ALLISYA KAMILA", kelas: "XI AKL. 1" },
+                { nis: "12427316", nama: "ANISSA ALMAGFIRA", kelas: "XI AKL. 1" },
+                { nis: "12427341", nama: "AURELIA CALISTA MEI", kelas: "XI AKL. 1" },
+                { nis: "12427342", nama: "AURELLIA WIJAYA", kelas: "XI AKL. 1" },
+                { nis: "12427422", nama: "ERZA RAHMADINA", kelas: "XI AKL. 1" },
+                { nis: "12427427", nama: "FAHREZI ADAM WAHYUDI", kelas: "XI AKL. 1" },
+                { nis: "12427449", nama: "FIDIA NUR AISYAH", kelas: "XI AKL. 1" },
+                { nis: "12427456", nama: "GADIS ANISA PUTRI", kelas: "XI AKL. 1" },
+                { nis: "12427492", nama: "IKMAL FAUZI RAMDHANI", kelas: "XI AKL. 1" },
+                { nis: "12427496", nama: "INTAN AZALIA", kelas: "XI AKL. 1" },
+                { nis: "12427513", nama: "JULIANTO SETIAWAN", kelas: "XI AKL. 1" },
+                { nis: "12427515", nama: "KALILA MAHARANI", kelas: "XI AKL. 1" },
+                { nis: "12427542", nama: "KHAIRUNNISA KHAFIFAH", kelas: "XI AKL. 1" },
+                { nis: "12427572", nama: "MALIKA GHINAYA. FIRMANSYAH", kelas: "XI AKL. 1" },
+                { nis: "12427629", nama: "MUHAMMAD FARHAN", kelas: "XI AKL. 1" },
+                { nis: "12427644", nama: "MUHAMMAD RAFI DWI PUTRA", kelas: "XI AKL. 1" },
+                { nis: "12427693", nama: "NEVNAKE ARDY", kelas: "XI AKL. 1" },
+                { nis: "12427694", nama: "NEYSSI KILVIYA FITRI", kelas: "XI AKL. 1" },
+                { nis: "12427695", nama: "NIKE BUNGA AYUDIA", kelas: "XI AKL. 1" },
+                { nis: "12427717", nama: "OINTIKA DEA RAHAYU", kelas: "XI AKL. 1" },
+                { nis: "12427725", nama: "PUJA DIAN NOVA", kelas: "XI AKL. 1" },
+                { nis: "12427764", nama: "REVANI HUMAYRAH", kelas: "XI AKL. 1" },
+                { nis: "12427780", nama: "SABIAN PRADANA", kelas: "XI AKL. 1" },
+                { nis: "12427785", nama: "SAFITRI DWI LESTARI", kelas: "XI AKL. 1" },
+                { nis: "12427803", nama: "SAZKIA RAMADHANI", kelas: "XI AKL. 1" },
+                { nis: "12427815", nama: "SHEILA LUNA AZAHRA", kelas: "XI AKL. 1" },
+                { nis: "12427836", nama: "SYAFIRA JAYATI", kelas: "XI AKL. 1" },
+                { nis: "12427905", nama: "UTAMI NAILA EFFENDY", kelas: "XI AKL. 1" },
+                { nis: "12427890", nama: "ZAHRA TISNAWATI", kelas: "XI AKL. 1" },
+                { nis: "12427285", nama: "ALIFAH NAURA ZASKIA", kelas: "XI AKL. 2" },
+                { nis: "12427295", nama: "ALYA NURSABRINA ERPALA", kelas: "XI AKL. 2" },
+                { nis: "12427320", nama: "ANNISA SYIFA RABBANI", kelas: "XI AKL. 2" },
+                { nis: "12427330", nama: "ARYO DAMAR PRIAMBODO", kelas: "XI AKL. 2" },
+                { nis: "12427349", nama: "AZANDRA RAJA GALANK SINAGA", kelas: "XI AKL. 2" },
+                { nis: "12427364", nama: "BIMO SALMAN WIYANTO", kelas: "XI AKL. 2" },
+                { nis: "12427367", nama: "BUNGA CHINTIA PUTRI", kelas: "XI AKL. 2" },
+                { nis: "12427375", nama: "CHARIS SATRIA RAMADHAN", kelas: "XI AKL. 2" },
+                { nis: "12427377", nama: "CINDY AULIA", kelas: "XI AKL. 2" },
+                { nis: "12427419", nama: "ELFADILLA KHOIRUN NISA", kelas: "XI AKL. 2" },
+                { nis: "12427460", nama: "GELSI IKRAMIYA JANNATTI", kelas: "XI AKL. 2" },
+                { nis: "12427497", nama: "INTAN FEBRIANTI", kelas: "XI AKL. 2" },
+                { nis: "12427533", nama: "KEYFA NOVRIASMIATI", kelas: "XI AKL. 2" },
+                { nis: "12427538", nama: "KEYSHA AL AQILA", kelas: "XI AKL. 2" },
+                { nis: "12427608", nama: "MUHAMAD WISRAJ KURNIAWAN", kelas: "XI AKL. 2" },
+                { nis: "12427628", nama: "MUHAMMAD FAKHRI", kelas: "XI AKL. 2" },
+                { nis: "12427674", nama: "NADYA SALSA JUANA", kelas: "XI AKL. 2" },
+                { nis: "12427684", nama: "NAURAH ROHADATUL 'AISY", kelas: "XI AKL. 2" },
+                { nis: "12427699", nama: "NINDI NUR APRILIYANI", kelas: "XI AKL. 2" },
+                { nis: "12427718", nama: "OKTAVIA ANGELIA", kelas: "XI AKL. 2" },
+                { nis: "12427741", nama: "RAINA ANANDA AMIN", kelas: "XI AKL. 2" },
+                { nis: "12427774", nama: "RIZKA ISNAENI", kelas: "XI AKL. 2" },
+                { nis: "12427784", nama: "SAFIRA QUEN", kelas: "XI AKL. 2" },
+                { nis: "12427807", nama: "SELA VERONICA", kelas: "XI AKL. 2" },
+                { nis: "12427830", nama: "SITI SYAADAH NURUL AZZAHRA", kelas: "XI AKL. 2" },
+                { nis: "12427860", nama: "TIARA NURMAYANG SARI", kelas: "XI AKL. 2" },
+                { nis: "12427870", nama: "VIOLA AFIFAH", kelas: "XI AKL. 2" },
+                { nis: "12427879", nama: "WISNU ARTANTO", kelas: "XI AKL. 2" },
+                { nis: "12427900", nama: "ZIHAN APRIL", kelas: "XI AKL. 2" },
+                { nis: "12427248", nama: "ADI RIZAQI", kelas: "XI DKV. 1" },
+                { nis: "12427252", nama: "ADITYA EKA SAPUTRA", kelas: "XI DKV. 1" },
+                { nis: "12427253", nama: "ADITYA RAMADHAN", kelas: "XI DKV. 1" },
+                { nis: "12427258", nama: "AFGAN PUTRA PADILAH", kelas: "XI DKV. 1" },
+                { nis: "12427263", nama: "AGAM ADRIANSYAH", kelas: "XI DKV. 1" },
+                { nis: "12427267", nama: "AHMAD MULIA AGUNG", kelas: "XI DKV. 1" },
+                { nis: "12427270", nama: "AIRIN NADIA DWI SAFIRA", kelas: "XI DKV. 1" },
+                { nis: "12427283", nama: "ALEXANDER LOUIS SUMUAL", kelas: "XI DKV. 1" },
+                { nis: "12427315", nama: "ANISITIYA JUNIAR RISTI", kelas: "XI DKV. 1" },
+                { nis: "12427329", nama: "ARYA MAULANA", kelas: "XI DKV. 1" },
+                { nis: "12427350", nama: "AZHAR HAFIDZ HENDRAYANA", kelas: "XI DKV. 1" },
+                { nis: "12427357", nama: "AZZAM DZULFI JUNIAR", kelas: "XI DKV. 1" },
+                { nis: "12427359", nama: "BAMA MUBAROQ AL BUKHORI", kelas: "XI DKV. 1" },
+                { nis: "12427381", nama: "DAIMAH", kelas: "XI DKV. 1" },
+                { nis: "12427390", nama: "DEJAN AGIUSEPPA", kelas: "XI DKV. 1" },
+                { nis: "12427409", nama: "DIANA NUR AULIA HAFIFAH", kelas: "XI DKV. 1" },
+                { nis: "12427411", nama: "DIMAS FIRMANSA", kelas: "XI DKV. 1" },
+                { nis: "12427431", nama: "FAJAR AL JAMIL", kelas: "XI DKV. 1" },
+                { nis: "12427487", nama: "IBNU ALFAROSSI", kelas: "XI DKV. 1" },
+                { nis: "12427509", nama: "JOSHUA YAN PESIWARISSA", kelas: "XI DKV. 1" },
+                { nis: "12427524", nama: "KAYLA MAHARANI", kelas: "XI DKV. 1" },
+                { nis: "12427560", nama: "LISDA RAHMADANI", kelas: "XI DKV. 1" },
+                { nis: "12427588", nama: "MEYLANI WAHYUE SAFITRI", kelas: "XI DKV. 1" },
+                { nis: "12427597", nama: "MUHAMAD DIMAS MAULANA", kelas: "XI DKV. 1" },
+                { nis: "12427621", nama: "MUHAMMAD DAFFA AL FARELL POETRANTO", kelas: "XI DKV. 1" },
+                { nis: "12427642", nama: "MUHAMMAD PRADIKA IRSANDI", kelas: "XI DKV. 1" },
+                { nis: "12427732", nama: "RADEN FERDI APRIYANTO", kelas: "XI DKV. 1" },
+                { nis: "12427777", nama: "RIZKYAH HUSNIA", kelas: "XI DKV. 1" },
+                { nis: "12427824", nama: "SITI ALEEKA DZAKIRA SYESA", kelas: "XI DKV. 1" },
+                { nis: "12427832", nama: "SURYADI SUBUR", kelas: "XI DKV. 1" },
+                { nis: "12427868", nama: "VIJAY SAPUTRA", kelas: "XI DKV. 1" },
+                { nis: "12427882", nama: "YULIA ARISAH", kelas: "XI DKV. 1" },
+                { nis: "12427895", nama: "ZALIN VANESSA", kelas: "XI DKV. 1" },
+                { nis: "12427269", nama: "AHMAD ZUHAIR", kelas: "XI DKV. 2" },
+                { nis: "12427282", nama: "ALEXANDER DAVID PARTOGI HARIANJA", kelas: "XI DKV. 2" },
+                { nis: "12427339", nama: "AUREL FABIAN PRATAMA", kelas: "XI DKV. 2" },
+                { nis: "12427376", nama: "CIKAL JUAH KERINA", kelas: "XI DKV. 2" },
+                { nis: "12427379", nama: "DAFFA ACHMAD MAULANA SURANTO", kelas: "XI DKV. 2" },
+                { nis: "12427384", nama: "DANIAN AKMAL", kelas: "XI DKV. 2" },
+                { nis: "12427389", nama: "DEANE NUR AULIA AZZAHRA", kelas: "XI DKV. 2" },
+                { nis: "12427420", nama: "ELO ALDIANO SUDRAJAT", kelas: "XI DKV. 2" },
+                { nis: "12427426", nama: "FAHMI WIJAYA", kelas: "XI DKV. 2" },
+                { nis: "12427442", nama: "FATHUL AZIZ", kelas: "XI DKV. 2" },
+                { nis: "12427469", nama: "HAFIZ SAPUTRA", kelas: "XI DKV. 2" },
+                { nis: "12427478", nama: "HAURA INSIYAH ALITHIA", kelas: "XI DKV. 2" },
+                { nis: "12427482", nama: "HISHON FATIHUDDIN ANDIPUTERA", kelas: "XI DKV. 2" },
+                { nis: "12427493", nama: "ILHAM YUSNIZAR", kelas: "XI DKV. 2" },
+                { nis: "12427510", nama: "JUHRO ABDUL SHKIR", kelas: "XI DKV. 2" },
+                { nis: "12427552", nama: "KRESNA AULIA ADI WIJAYA", kelas: "XI DKV. 2" },
+                { nis: "12427554", nama: "LAILA SAFITRI", kelas: "XI DKV. 2" },
+                { nis: "12427573", nama: "MARCEL SASMITA", kelas: "XI DKV. 2" },
+                { nis: "12427584", nama: "MEISYA KIRANA SULAIMAN", kelas: "XI DKV. 2" },
+                { nis: "12427568", nama: "MUHAMAD SULISTIYO", kelas: "XI DKV. 2" },
+                { nis: "12427611", nama: "MUHAMMAD AL FAUZAN", kelas: "XI DKV. 2" },
+                { nis: "12427612", nama: "MUHAMMAD AL ILFAJR AIRWIN", kelas: "XI DKV. 2" },
+                { nis: "12427613", nama: "MUHAMMAD AL RISAD", kelas: "XI DKV. 2" },
+                { nis: "12427614", nama: "MUHAMMAD ALFA REZEL", kelas: "XI DKV. 2" },
+                { nis: "12427627", nama: "MUHAMMAD FAJRI HASAN", kelas: "XI DKV. 2" },
+                { nis: "12427640", nama: "MUHAMMAD NABIL ASYRAF", kelas: "XI DKV. 2" },
+                { nis: "12427643", nama: "MUHAMMAD RAAF'I RAMADHAN", kelas: "XI DKV. 2" },
+                { nis: "12427652", nama: "MUHAMMAD RIFAH AGUSTIANSYAH", kelas: "XI DKV. 2" },
+                { nis: "12427655", nama: "MUHAMMAD RIZKY", kelas: "XI DKV. 2" },
+                { nis: "12427669", nama: "NADIA NAZWA PUTRI", kelas: "XI DKV. 2" },
+                { nis: "12427711", nama: "NUR HIKMAH", kelas: "XI DKV. 2" },
+                { nis: "12427798", nama: "SASKIA IMELDA", kelas: "XI DKV. 2" },
+                { nis: "12427257", nama: "ADRIAN NUR ALIM", kelas: "XI DKV. 3" },
+                { nis: "12427276", nama: "AKHDANNULLOH", kelas: "XI DKV. 3" },
+                { nis: "12427397", nama: "DESTA RIFFA INDRIANSYAH", kelas: "XI DKV. 3" },
+                { nis: "12427433", nama: "FAKHRI APRILIANTO", kelas: "XI DKV. 3" },
+                { nis: "12427440", nama: "FARID", kelas: "XI DKV. 3" },
+                { nis: "12427455", nama: "FYKHA RAHMAN", kelas: "XI DKV. 3" },
+                { nis: "12427470", nama: "HAMDAN MAHMUDIN", kelas: "XI DKV. 3" },
+                { nis: "12427494", nama: "IMMANUEL GERRARD ROSYFELLAS KAAWOAN", kelas: "XI DKV. 3" },
+                { nis: "12427590", nama: "MOEHAMAD AFGAN RAMADHAN", kelas: "XI DKV. 3" },
+                { nis: "12427594", nama: "MOSES FADLIH WISENO", kelas: "XI DKV. 3" },
+                { nis: "12427616", nama: "MUHAMMAD ARSYAD", kelas: "XI DKV. 3" },
+                { nis: "12427618", nama: "MUHAMMAD AUDI PRAYOGA", kelas: "XI DKV. 3" },
+                { nis: "12427619", nama: "MUHAMMAD AZMI AR RASYID IMAWAN", kelas: "XI DKV. 3" },
+                { nis: "12427620", nama: "MUHAMMAD AZZAM AR RAASYID", kelas: "XI DKV. 3" },
+                { nis: "12427624", nama: "MUHAMMAD FAHRI", kelas: "XI DKV. 3" },
+                { nis: "12427632", nama: "MUHAMMAD GHAZI SETIABUDI", kelas: "XI DKV. 3" },
+                { nis: "12427635", nama: "MUHAMMAD IBNU AZMI", kelas: "XI DKV. 3" },
+                { nis: "12427636", nama: "MUHAMMAD IRZHA FADILLA RASYID", kelas: "XI DKV. 3" },
+                { nis: "12427641", nama: "MUHAMMAD NOVAL", kelas: "XI DKV. 3" },
+                { nis: "12427650", nama: "MUHAMMAD RESKI", kelas: "XI DKV. 3" },
+                { nis: "12427660", nama: "MUHAMMAD ZIDANE", kelas: "XI DKV. 3" },
+                { nis: "12427903", nama: "NAWRA SYAFIQA KHILMI", kelas: "XI DKV. 3" },
+                { nis: "12427720", nama: "PEBRIYAN MANDALA PUTRA", kelas: "XI DKV. 3" },
+                { nis: "12427721", nama: "PERMADI SATRIA ARIEFFI", kelas: "XI DKV. 3" },
+                { nis: "12427734", nama: "RADITIA FAIRUL KAHFI", kelas: "XI DKV. 3" },
+                { nis: "12427758", nama: "REGITA NADIA PUTRI", kelas: "XI DKV. 3" },
+                { nis: "12427766", nama: "RIATISYAH RAYA FADELIN", kelas: "XI DKV. 3" },
+                { nis: "12427768", nama: "RIDHO ISMAIL MUHAMMAD ILYAS PAPULELE", kelas: "XI DKV. 3" },
+                { nis: "12427773", nama: "RIVALDO ALFAIZ BANGUN", kelas: "XI DKV. 3" },
+                { nis: "12427793", nama: "SANDHIKA ARGA PUTRA", kelas: "XI DKV. 3" },
+                { nis: "12427817", nama: "SHELOMITA RAMADINAH PUTRI", kelas: "XI DKV. 3" },
+                { nis: "12427865", nama: "UBAIDILLAH", kelas: "XI DKV. 3" },
+                { nis: "12427256", nama: "ADOLF RIYAN WIBOWO", kelas: "XI DKV. 4" },
+                { nis: "12427271", nama: "AISSYAH AFFATU NISHA", kelas: "XI DKV. 4" },
+                { nis: "12427279", nama: "AL ZHUHRIQA JILZALOVA", kelas: "XI DKV. 4" },
+                { nis: "12427325", nama: "AQILA MAULANA SYOFYAN", kelas: "XI DKV. 4" },
+                { nis: "12427340", nama: "AURELIA AUDRIANA", kelas: "XI DKV. 4" },
+                { nis: "12427356", nama: "AZZAHRA FATIA HARYANTI", kelas: "XI DKV. 4" },
+                { nis: "12427428", nama: "FAHRI SYAHPUTRA", kelas: "XI DKV. 4" },
+                { nis: "12427436", nama: "FARAH AULIA", kelas: "XI DKV. 4" },
+                { nis: "12427443", nama: "FATMAH SALSABILAH", kelas: "XI DKV. 4" },
+                { nis: "12427459", nama: "GAYATRI NAYDA SALSABILA", kelas: "XI DKV. 4" },
+                { nis: "12427462", nama: "GHANEZA KHALIFA KHIRANIA", kelas: "XI DKV. 4" },
+                { nis: "12427468", nama: "HAEKAL NURFABIAN", kelas: "XI DKV. 4" },
+                { nis: "12427503", nama: "ISNA PUJA TANJUNG", kelas: "XI DKV. 4" },
+                { nis: "12427548", nama: "KHEZIA AZZURA PASHA", kelas: "XI DKV. 4" },
+                { nis: "12427601", nama: "MUHAMAD HAIKAL LATIF", kelas: "XI DKV. 4" },
+                { nis: "12427567", nama: "MUHAMAD MIKDAD SAPUTRA", kelas: "XI DKV. 4" },
+                { nis: "12427622", nama: "MUHAMMAD DIKA SANTOSA", kelas: "XI DKV. 4" },
+                { nis: "12427637", nama: "MUHAMMAD JANUAR", kelas: "XI DKV. 4" },
+                { nis: "12427654", nama: "MUHAMMAD RIZKI", kelas: "XI DKV. 4" },
+                { nis: "12427679", nama: "NAI'LAH KAMILAH", kelas: "XI DKV. 4" },
+                { nis: "12427736", nama: "RADITYO AGUS PRAYOGA", kelas: "XI DKV. 4" },
+                { nis: "12427737", nama: "RAFAEL YABES SONI DUGA", kelas: "XI DKV. 4" },
+                { nis: "12427747", nama: "RAKHA ALDITYA MARDANI", kelas: "XI DKV. 4" },
+                { nis: "12427755", nama: "RAYHAN SURYA RAMADHAN", kelas: "XI DKV. 4" },
+                { nis: "12427762", nama: "REVAN FABRIANSYAH", kelas: "XI DKV. 4" },
+                { nis: "12427765", nama: "RHAISSA YUANGGA PUTRA", kelas: "XI DKV. 4" },
+                { nis: "12427794", nama: "SANTA DWI ANDIKA PUTRA", kelas: "XI DKV. 4" },
+                { nis: "12427795", nama: "SARAH", kelas: "XI DKV. 4" },
+                { nis: "12427833", nama: "SURYANA RAHMAN RAJA GUKGUK", kelas: "XI DKV. 4" },
+                { nis: "12427834", nama: "SYABILA AURELIA", kelas: "XI DKV. 4" },
+                { nis: "12427856", nama: "TEUKU RAFFA ADHIYAKSA", kelas: "XI DKV. 4" },
+                { nis: "12427898", nama: "ZHAFIRI HAMBALI FIRDAUS", kelas: "XI DKV. 4" },
+                { nis: "12427274", nama: "AJRINA NURJIHAN", kelas: "XI FKK. 1" },
+                { nis: "12427286", nama: "ALINE LATIFAH", kelas: "XI FKK. 1" },
+                { nis: "12427310", nama: "ANISA NURAINI", kelas: "XI FKK. 1" },
+                { nis: "12427335", nama: "ASYIFA SABRINA FEBRIANI", kelas: "XI FKK. 1" },
+                { nis: "12427378", nama: "CINTIA ULFA DEVI", kelas: "XI FKK. 1" },
+                { nis: "12427391", nama: "DELA ANGGRAINI ALROZU", kelas: "XI FKK. 1" },
+                { nis: "12427401", nama: "DEVINA FITRIANA PUTRI", kelas: "XI FKK. 1" },
+                { nis: "12427402", nama: "DEWI LUSIANA BARKAH", kelas: "XI FKK. 1" },
+                { nis: "12427474", nama: "HANIFAH KHANSA FELIZA", kelas: "XI FKK. 1" },
+                { nis: "12427504", nama: "ISTI BAITUL ASTIYAH", kelas: "XI FKK. 1" },
+                { nis: "12427546", nama: "KHESA AMELIA PUTRI", kelas: "XI FKK. 1" },
+                { nis: "12427556", nama: "LIANA FRAMITA", kelas: "XI FKK. 1" },
+                { nis: "12427581", nama: "MAYANG AYU LESTARI", kelas: "XI FKK. 1" },
+                { nis: "12427667", nama: "NADA SAKINA ZULFA", kelas: "XI FKK. 1" },
+                { nis: "12427676", nama: "NAILA NADHIFA RAHMAT", kelas: "XI FKK. 1" },
+                { nis: "12427677", nama: "NAILAH", kelas: "XI FKK. 1" },
+                { nis: "12427731", nama: "QUEENTA RAYSA RAHMANDA", kelas: "XI FKK. 1" },
+                { nis: "12427775", nama: "RIZKA SALSABILA QOERUNADA", kelas: "XI FKK. 1" },
+                { nis: "12427835", nama: "SYAFIRA EKA PRATIWI", kelas: "XI FKK. 1" },
+                { nis: "12427872", nama: "VIOLINE ASTINA", kelas: "XI FKK. 1" },
+                { nis: "12427314", nama: "ANISA SIWI PERMATA SARI", kelas: "XI FKK. 2" },
+                { nis: "12427319", nama: "ANNISA NAJLA AZHARI", kelas: "XI FKK. 2" },
+                { nis: "12427365", nama: "BINTANG CHERIS FREZIA", kelas: "XI FKK. 2" },
+                { nis: "12427382", nama: "DAINARA PUPUT", kelas: "XI FKK. 2" },
+                { nis: "12427421", nama: "ERIN SAGARE SAPUTU", kelas: "XI FKK. 2" },
+                { nis: "12427457", nama: "GALIH WIBISONO", kelas: "XI FKK. 2" },
+                { nis: "12427522", nama: "KARTIKA APRILIANI", kelas: "XI FKK. 2" },
+                { nis: "12427565", nama: "LUTFIAH NURLAILI", kelas: "XI FKK. 2" },
+                { nis: "12427583", nama: "MEIRA LARASATI", kelas: "XI FKK. 2" },
+                { nis: "12427595", nama: "MOZZA ANESTHESIA PURNAMA", kelas: "XI FKK. 2" },
+                { nis: "12427668", nama: "NADIA FEBI AGUSTINA", kelas: "XI FKK. 2" },
+                { nis: "12427692", nama: "NAZWA HAERUL PUTRI", kelas: "XI FKK. 2" },
+                { nis: "12427745", nama: "RAISHA KESYAFANI RIDZQIA", kelas: "XI FKK. 2" },
+                { nis: "12427779", nama: "SABHIKA KAMILA", kelas: "XI FKK. 2" },
+                { nis: "12427811", nama: "SEVI ARTIKA SARI", kelas: "XI FKK. 2" },
+                { nis: "12427812", nama: "SHAFA AULIA SALSABILA", kelas: "XI FKK. 2" },
+                { nis: "12427851", nama: "SYLVIANA BAHRI", kelas: "XI FKK. 2" },
+                { nis: "12427250", nama: "ADINDA KASIH", kelas: "XI MP. 1" },
+                { nis: "12427266", nama: "AHMAD MA'SHUM", kelas: "XI MP. 1" },
+                { nis: "12427281", nama: "ALEA MAULIDA SIREGAR", kelas: "XI MP. 1" },
+                { nis: "12427289", nama: "ALISYA AGUSTIN", kelas: "XI MP. 1" },
+                { nis: "12427293", nama: "ALVI ASTARI", kelas: "XI MP. 1" },
+                { nis: "12427311", nama: "ANISA PUTRI RAYHANI", kelas: "XI MP. 1" },
+                { nis: "12427317", nama: "ANISSA JULIANTI AMIN", kelas: "XI MP. 1" },
+                { nis: "12427321", nama: "APRIL LITA", kelas: "XI MP. 1" },
+                { nis: "12427323", nama: "APRILIANTI", kelas: "XI MP. 1" },
+                { nis: "12427336", nama: "AULIA AZZAHRA", kelas: "XI MP. 1" },
+                { nis: "12427363", nama: "BILQIIS AWALLIANTI SYAFITRI", kelas: "XI MP. 1" },
+                { nis: "12427395", nama: "DERYANSAH", kelas: "XI MP. 1" },
+                { nis: "12427413", nama: "DINDA ZAHRA HENDRAWAN", kelas: "XI MP. 1" },
+                { nis: "12427415", nama: "DIVA RAHMADANI", kelas: "XI MP. 1" },
+                { nis: "12427499", nama: "IRSYA", kelas: "XI MP. 1" },
+                { nis: "12427500", nama: "IRSYAD MAULANA SUGIARTO", kelas: "XI MP. 1" },
+                { nis: "12427528", nama: "KEISYA ASARI", kelas: "XI MP. 1" },
+                { nis: "12427541", nama: "KHAIRUNNISA DWI RAHAYU", kelas: "XI MP. 1" },
+                { nis: "12427665", nama: "NABILA WULAN MAULIDIA", kelas: "XI MP. 1" },
+                { nis: "12427742", nama: "RAINY NAWRY KAYSA", kelas: "XI MP. 1" },
+                { nis: "12427790", nama: "SALMA ALFARIZA", kelas: "XI MP. 1" },
+                { nis: "12427797", nama: "SASKIA FEBRI RESDA", kelas: "XI MP. 1" },
+                { nis: "12427802", nama: "SAVIRA AULIA", kelas: "XI MP. 1" },
+                { nis: "12427820", nama: "SHYFA SEPTIA RAMADHANI", kelas: "XI MP. 1" },
+                { nis: "12427844", nama: "SYIFA ARBIYAH ISNAN", kelas: "XI MP. 1" },
+                { nis: "12427846", nama: "SYIFA AULIA PUTRI", kelas: "XI MP. 1" },
+                { nis: "12427847", nama: "SYIFA AULIA RAMADHANI", kelas: "XI MP. 1" },
+                { nis: "12427853", nama: "TAN CLARALIA", kelas: "XI MP. 1" },
+                { nis: "12427881", nama: "YAURI YASMIN", kelas: "XI MP. 1" },
+                { nis: "12427893", nama: "ZAKIA DARMATASYA", kelas: "XI MP. 1" },
+                { nis: "12427897", nama: "ZEMMA PUTRI AULIA", kelas: "XI MP. 1" },
+                { nis: "12427902", nama: "ZIVANA LETISHA  RAMADHANI", kelas: "XI MP. 1" },
+                { nis: "12427251", nama: "ADINDA PUTRI RAHAYU", kelas: "XI MP. 2" },
+                { nis: "12427254", nama: "ADJI BASTIAR", kelas: "XI MP. 2" },
+                { nis: "12427264", nama: "AGISNI NUR ISNAINI", kelas: "XI MP. 2" },
+                { nis: "12427288", nama: "ALISA OKTAFIANI", kelas: "XI MP. 2" },
+                { nis: "12427300", nama: "AMANDA JULIYANI", kelas: "XI MP. 2" },
+                { nis: "12427328", nama: "ARIEF HASAN SUBAGYA", kelas: "XI MP. 2" },
+                { nis: "12427333", nama: "ASYA SYABILLA FHASYHAL", kelas: "XI MP. 2" },
+                { nis: "12427346", nama: "AYU ARIANI", kelas: "XI MP. 2" },
+                { nis: "12427366", nama: "BUNGA BILQIS TALITA", kelas: "XI MP. 2" },
+                { nis: "12427368", nama: "BUNGA SYAKIRA", kelas: "XI MP. 2" },
+                { nis: "12427371", nama: "CARISSA KAYLA PUTRI", kelas: "XI MP. 2" },
+                { nis: "12427374", nama: "CHANTIKA LARASATI", kelas: "XI MP. 2" },
+                { nis: "12427383", nama: "DAMAYANTI ZUCAESSARYA", kelas: "XI MP. 2" },
+                { nis: "12427388", nama: "DEA LOFA", kelas: "XI MP. 2" },
+                { nis: "12427393", nama: "DELMA FIRLIA", kelas: "XI MP. 2" },
+                { nis: "12427406", nama: "DHINI PUTRI PRATIWI", kelas: "XI MP. 2" },
+                { nis: "12427416", nama: "DWI WULANDARI", kelas: "XI MP. 2" },
+                { nis: "12427490", nama: "ICHSANUL MUZAKI DESRI", kelas: "XI MP. 2" },
+                { nis: "12427506", nama: "JAHRATUSSITA", kelas: "XI MP. 2" },
+                { nis: "12427543", nama: "KHANSA RAHMADHANI", kelas: "XI MP. 2" },
+                { nis: "12427585", nama: "MAIVA MARTA SURI", kelas: "XI MP. 2" },
+                { nis: "12427598", nama: "MUHAMAD DODI", kelas: "XI MP. 2" },
+                { nis: "12427602", nama: "MUHAMAD IBRAHIM SAPUTRA", kelas: "XI MP. 2" },
+                { nis: "12427656", nama: "MUHAMMAD RIZQI", kelas: "XI MP. 2" },
+                { nis: "12427670", nama: "NADIA YULIANSYAH", kelas: "XI MP. 2" },
+                { nis: "12427786", nama: "SAHARA CAHAYA PURWANTO", kelas: "XI MP. 2" },
+                { nis: "12427808", nama: "SELVI TIUR HUTAURUK", kelas: "XI MP. 2" },
+                { nis: "12427810", nama: "SERENA SHABRINA NUGROHO", kelas: "XI MP. 2" },
+                { nis: "12427813", nama: "SHAMIRAH", kelas: "XI MP. 2" },
+                { nis: "12427826", nama: "SITI CINTIA WATI", kelas: "XI MP. 2" },
+                { nis: "12427828", nama: "SITI NURAISYAH", kelas: "XI MP. 2" },
+                { nis: "12427838", nama: "SYAHLA SYABILA AHMAD", kelas: "XI MP. 2" },
+                { nis: "12427842", nama: "SYAQILLA UMYRA", kelas: "XI MP. 2" },
+                { nis: "12427850", nama: "SYLLA AULIA", kelas: "XI MP. 2" },
+                { nis: "12427859", nama: "TIARA NOVITASARI", kelas: "XI MP. 2" },
+                { nis: "12427313", nama: "ANISA SARI BAROTO", kelas: "XI MP. 3" },
+                { nis: "12427372", nama: "CHAIRUNISA", kelas: "XI MP. 3" },
+                { nis: "12427387", nama: "DAVAN PRASETYO AVIANSYAH", kelas: "XI MP. 3" },
+                { nis: "12427414", nama: "DISYA PUTRI WULANDARI", kelas: "XI MP. 3" },
+                { nis: "12427438", nama: "FAREL ALVIAN IMANSYAH", kelas: "XI MP. 3" },
+                { nis: "12427453", nama: "FRISCA NUR ANBIYA", kelas: "XI MP. 3" },
+                { nis: "12427485", nama: "HUSNUL NURI HAVIZAH", kelas: "XI MP. 3" },
+                { nis: "12326881", nama: "JESSICA SUPUSEPA", kelas: "XI MP. 3" },
+                { nis: "12427530", nama: "KESYA TRIANA SUCI", kelas: "XI MP. 3" },
+                { nis: "12427549", nama: "KHUMAERO GHAIDA AFIZA", kelas: "XI MP. 3" },
+                { nis: "12427571", nama: "MAHESA AYU", kelas: "XI MP. 3" },
+                { nis: "12427580", nama: "MAYA MAELANI", kelas: "XI MP. 3" },
+                { nis: "12427586", nama: "MELANI PUTRI", kelas: "XI MP. 3" },
+                { nis: "12427623", nama: "MUHAMMAD FACHRI RIADI", kelas: "XI MP. 3" },
+                { nis: "12427604", nama: "MUHAMMAD RIDO RAMDANI", kelas: "XI MP. 3" },
+                { nis: "12427663", nama: "MUTTYA AZIZAH", kelas: "XI MP. 3" },
+                { nis: "12427675", nama: "NAE SHELA FEBRIAN", kelas: "XI MP. 3" },
+                { nis: "12427686", nama: "NAYLA APRILIA AZZAHRA", kelas: "XI MP. 3" },
+                { nis: "12427688", nama: "NAYLA NUR HALIZAH", kelas: "XI MP. 3" },
+                { nis: "12427690", nama: "NAZWA PEBRIA SABILA", kelas: "XI MP. 3" },
+                { nis: "12427726", nama: "PUSPA SHAEVY RAMADHANTI", kelas: "XI MP. 3" },
+                { nis: "12427739", nama: "RAHMA CHURIYA NIDA", kelas: "XI MP. 3" },
+                { nis: "12427750", nama: "RANITA LARASATI", kelas: "XI MP. 3" },
+                { nis: "12427752", nama: "RATNA", kelas: "XI MP. 3" },
+                { nis: "12427770", nama: "RIKHO FEBRIANSYAH", kelas: "XI MP. 3" },
+                { nis: "12427787", nama: "SAISA BILA ZAHWA", kelas: "XI MP. 3" },
+                { nis: "12427792", nama: "SALWA NABILA APRILIA", kelas: "XI MP. 3" },
+                { nis: "12427805", nama: "SEKAR WANGI", kelas: "XI MP. 3" },
+                { nis: "12427806", nama: "SELA SEPTIA RAHMADHANI", kelas: "XI MP. 3" },
+                { nis: "12427816", nama: "SHELLA MONIKA", kelas: "XI MP. 3" },
+                { nis: "12427822", nama: "SISKA FRADANA", kelas: "XI MP. 3" },
+                { nis: "12427827", nama: "SITI MU'AWANAH", kelas: "XI MP. 3" },
+                { nis: "12427873", nama: "VIONA PUTRY AGUSTIN", kelas: "XI MP. 3" },
+                { nis: "12427889", nama: "ZAHRA THUSYTA", kelas: "XI MP. 3" },
+                { nis: "12427260", nama: "AFIFAH SYAHIRA", kelas: "XI MP. 4" },
+                { nis: "12427309", nama: "ANISA NASABILLA", kelas: "XI MP. 4" },
+                { nis: "12427332", nama: "ASHILA INAYA PUTRI", kelas: "XI MP. 4" },
+                { nis: "12427344", nama: "AYESA HERLINA", kelas: "XI MP. 4" },
+                { nis: "12427351", nama: "AZIHAN MERGAWATI", kelas: "XI MP. 4" },
+                { nis: "12427352", nama: "AZKIA RAHMALIA", kelas: "XI MP. 4" },
+                { nis: "12427353", nama: "AZKIYA FITRI HAYATI", kelas: "XI MP. 4" },
+                { nis: "12427355", nama: "AZURA NABILA TUSIFA", kelas: "XI MP. 4" },
+                { nis: "12427373", nama: "CHANDRA DEA PANGESTU", kelas: "XI MP. 4" },
+                { nis: "12427394", nama: "DENISYA FAUNITA", kelas: "XI MP. 4" },
+                { nis: "12427405", nama: "DHEA AURANI", kelas: "XI MP. 4" },
+                { nis: "12427437", nama: "FARAS SANDAYANI NUR", kelas: "XI MP. 4" },
+                { nis: "12427480", nama: "HILWA FADIA ZAHRANI", kelas: "XI MP. 4" },
+                { nis: "12427545", nama: "KHARISA NAURA", kelas: "XI MP. 4" },
+                { nis: "12427569", nama: "MADINA AL MU'TI", kelas: "XI MP. 4" },
+                { nis: "12427576", nama: "MAULIA ALISA PUTRI", kelas: "XI MP. 4" },
+                { nis: "12427578", nama: "MAURA DRIANTI ANNAS", kelas: "XI MP. 4" },
+                { nis: "12427631", nama: "MUHAMMAD GALANG ASSYAWAL", kelas: "XI MP. 4" },
+                { nis: "12427634", nama: "MUHAMMAD GIZHA AL - FIKRI", kelas: "XI MP. 4" },
+                { nis: "12427639", nama: "MUHAMMAD KHOERUL AFNAN", kelas: "XI MP. 4" },
+                { nis: "12427666", nama: "NABILAH HAURA FATIMAH", kelas: "XI MP. 4" },
+                { nis: "12427700", nama: "NINDYA CITRA", kelas: "XI MP. 4" },
+                { nis: "12427702", nama: "NISAUL HASANAH", kelas: "XI MP. 4" },
+                { nis: "12427709", nama: "NUR FADILAH", kelas: "XI MP. 4" },
+                { nis: "12427715", nama: "NURLAILI RAMADANI", kelas: "XI MP. 4" },
+                { nis: "12427753", nama: "RAVA EKA RAMADHANI", kelas: "XI MP. 4" },
+                { nis: "12427788", nama: "SAIZTA TANIA", kelas: "XI MP. 4" },
+                { nis: "12427819", nama: "SHIVA FAUZIAH", kelas: "XI MP. 4" },
+                { nis: "12427821", nama: "SIFA QUEENNASIH FAIZAH", kelas: "XI MP. 4" },
+                { nis: "12427849", nama: "SYIFFA REGINA DWI KOMALA", kelas: "XI MP. 4" },
+                { nis: "12427852", nama: "TALISA SARI", kelas: "XI MP. 4" },
+                { nis: "12427861", nama: "TIARA PERMATASARI", kelas: "XI MP. 4" },
+                { nis: "12427878", nama: "WIDIA RESTU ALDANI", kelas: "XI MP. 4" },
+                { nis: "12427296", nama: "ALYSA LARASATI", kelas: "XI MP. 5" },
+                { nis: "12427361", nama: "BERLIANA DWI PUTRI", kelas: "XI MP. 5" },
+                { nis: "12427369", nama: "CANTIKA RISALATUL MUAWANA", kelas: "XI MP. 5" },
+                { nis: "12427447", nama: "FERONIKA AMELIA PUTRI", kelas: "XI MP. 5" },
+                { nis: "12427450", nama: "FIRA ANGGRAINI RAHMAN", kelas: "XI MP. 5" },
+                { nis: "12427463", nama: "GIHNA HANYFA GHAZANI", kelas: "XI MP. 5" },
+                { nis: "12427475", nama: "HANIPAH DWI ANAMI", kelas: "XI MP. 5" },
+                { nis: "12427476", nama: "HASANAH", kelas: "XI MP. 5" },
+                { nis: "12427481", nama: "HILYA KHOLIFATU RAHMI", kelas: "XI MP. 5" },
+                { nis: "12427484", nama: "HUSNIA", kelas: "XI MP. 5" },
+                { nis: "12427502", nama: "ISMI MUFIDA", kelas: "XI MP. 5" },
+                { nis: "12427511", nama: "JULAENY CITRA", kelas: "XI MP. 5" },
+                { nis: "12427516", nama: "KANAYA ADHIRA PUTRI", kelas: "XI MP. 5" },
+                { nis: "12427518", nama: "KANAYA SHABIRA IRAWAN", kelas: "XI MP. 5" },
+                { nis: "12427519", nama: "KARIBKA AULA", kelas: "XI MP. 5" },
+                { nis: "12427525", nama: "KAYLA NAFISYAH LUTFI", kelas: "XI MP. 5" },
+                { nis: "12427529", nama: "KERLIA BERKAH ASMA QURELLA", kelas: "XI MP. 5" },
+                { nis: "12427550", nama: "KHUSNUL HOTIJAH", kelas: "XI MP. 5" },
+                { nis: "12427558", nama: "LINDA TRIHAPSARI", kelas: "XI MP. 5" },
+                { nis: "12427562", nama: "LULU AULIA", kelas: "XI MP. 5" },
+                { nis: "12427563", nama: "LUNA ZAHIRA AURELIA", kelas: "XI MP. 5" },
+                { nis: "12427671", nama: "NADIFFA AN-NAJWA FAJARINA", kelas: "XI MP. 5" },
+                { nis: "12427681", nama: "NATARINA ALIKA", kelas: "XI MP. 5" },
+                { nis: "12427683", nama: "NAURA CAHYANINGTIAS", kelas: "XI MP. 5" },
+                { nis: "12427760", nama: "RENAYA AL FITRIANI", kelas: "XI MP. 5" },
+                { nis: "12427783", nama: "SAFIRA DAMAI YANTI", kelas: "XI MP. 5" },
+                { nis: "12427789", nama: "SALITA FANNY", kelas: "XI MP. 5" },
+                { nis: "12427804", nama: "SEKAR AYOE SOEMALA HEINKA", kelas: "XI MP. 5" },
+                { nis: "12427848", nama: "SYIFA RAHMAWATI", kelas: "XI MP. 5" },
+                { nis: "12427854", nama: "TANIA DELA MAEKA", kelas: "XI MP. 5" },
+                { nis: "12427885", nama: "ZAHRA AULADIA", kelas: "XI MP. 5" },
+                { nis: "12427891", nama: "ZAHRAENUR TRIYULANDARI", kelas: "XI MP. 5" },
+                { nis: "12427245", nama: "ABELIA RIZNA NUR SAFITRI", kelas: "XI PM. 1" },
+                { nis: "12427324", nama: "AFRIZA ARYANA", kelas: "XI PM. 1" },
+                { nis: "12427262", nama: "AFRIZAL", kelas: "XI PM. 1" },
+                { nis: "12427268", nama: "AHMAD SAHRONI", kelas: "XI PM. 1" },
+                { nis: "12427272", nama: "AISYAH AULIA LUTFI", kelas: "XI PM. 1" },
+                { nis: "12427303", nama: "ANDHIKA HASAN", kelas: "XI PM. 1" },
+                { nis: "12427307", nama: "ANGGRAINI FEBIANTI", kelas: "XI PM. 1" },
+                { nis: "12427318", nama: "ANNISA LAIKA PUTRI WIJAYA", kelas: "XI PM. 1" },
+                { nis: "12427331", nama: "ARZU SAFAATAKS", kelas: "XI PM. 1" },
+                { nis: "12427345", nama: "AYU ANGGRAINI", kelas: "XI PM. 1" },
+                { nis: "12427354", nama: "AZRILLIANSYAH LUBIS", kelas: "XI PM. 1" },
+                { nis: "12427370", nama: "CARISSA CHANDRA HERMAWAN", kelas: "XI PM. 1" },
+                { nis: "12427407", nama: "DIAN NINGTIYAS", kelas: "XI PM. 1" },
+                { nis: "12427417", nama: "DZAKWAN AZHAAR SANTOSO", kelas: "XI PM. 1" },
+                { nis: "12427435", nama: "FANNY FEBRIYANTI", kelas: "XI PM. 1" },
+                { nis: "12427444", nama: "FAUZAN AQMAL HIDAYAH", kelas: "XI PM. 1" },
+                { nis: "12326843", nama: "GALIH SAPUTRA", kelas: "XI PM. 1" },
+                { nis: "12427467", nama: "GRIPTA ALFAREZI", kelas: "XI PM. 1" },
+                { nis: "12427479", nama: "HILAL ABIYU JAMAIL", kelas: "XI PM. 1" },
+                { nis: "12427520", nama: "KARINA AJENG SYAKHILA", kelas: "XI PM. 1" },
+                { nis: "12427649", nama: "MUHAMMAD REFAN MAULANA", kelas: "XI PM. 1" },
+                { nis: "12427657", nama: "MUHAMMAD SYALDHAN RAFIQI", kelas: "XI PM. 1" },
+                { nis: "12427658", nama: "MUHAMMAD ZACKY", kelas: "XI PM. 1" },
+                { nis: "12427705", nama: "NOVA NURZAKIEYAH", kelas: "XI PM. 1" },
+                { nis: "12427723", nama: "PRAYOGI PRATAMA", kelas: "XI PM. 1" },
+                { nis: "12427730", nama: "QORIB HILMI RAMADHAN", kelas: "XI PM. 1" },
+                { nis: "12427749", nama: "RANGGA SATRIYO", kelas: "XI PM. 1" },
+                { nis: "12427761", nama: "REVALDO TRIYO SAPUTRA", kelas: "XI PM. 1" },
+                { nis: "12427818", nama: "SHERLY MARSHAYLA", kelas: "XI PM. 1" },
+                { nis: "12427831", nama: "SULTAN MUHAMMAD AL FATH", kelas: "XI PM. 1" },
+                { nis: "12427867", nama: "VERDYAN ADITYA SAPUTRA", kelas: "XI PM. 1" },
+                { nis: "12427875", nama: "VIRGA GARDIOLA ANDI RAMADHAN", kelas: "XI PM. 1" },
+                { nis: "12427892", nama: "ZAHWA TRI AULIA", kelas: "XI PM. 1" },
+                { nis: "12427280", nama: "ALDI FIRMANSYAH", kelas: "XI PM. 2" },
+                { nis: "12427343", nama: "AURELYA PUTRI", kelas: "XI PM. 2" },
+                { nis: "12427392", nama: "DELISTA RAHAYU", kelas: "XI PM. 2" },
+                { nis: "12427400", nama: "DESYANA PUTRI", kelas: "XI PM. 2" },
+                { nis: "12427418", nama: "EKA FEBRIYANSYAH", kelas: "XI PM. 2" },
+                { nis: "12427441", nama: "FATHIR RAHMAN AL- FARIZY", kelas: "XI PM. 2" },
+                { nis: "12427465", nama: "GISKA AMELIA KURNIAWAN", kelas: "XI PM. 2" },
+                { nis: "12427486", nama: "IAN FERDI YANSAH", kelas: "XI PM. 2" },
+                { nis: "12427489", nama: "IBNU PUTRA FEBRIYAN", kelas: "XI PM. 2" },
+                { nis: "12427501", nama: "IRZAL RADITYA", kelas: "XI PM. 2" },
+                { nis: "12427551", nama: "KIRANA LARASATI", kelas: "XI PM. 2" },
+                { nis: "12427564", nama: "LUTFI YUSUP", kelas: "XI PM. 2" },
+                { nis: "12427570", nama: "MAHEL RAMADHAN", kelas: "XI PM. 2" },
+                { nis: "12427575", nama: "MAULANA IRFAN", kelas: "XI PM. 2" },
+                { nis: "12427589", nama: "MEYLINDA SALSABILLA", kelas: "XI PM. 2" },
+                { nis: "12427592", nama: "MOH. ROHMAN", kelas: "XI PM. 2" },
+                { nis: "12427600", nama: "MUHAMAD GILANG ARDIANSYAH", kelas: "XI PM. 2" },
+                { nis: "12427606", nama: "MUHAMAD RIZKI", kelas: "XI PM. 2" },
+                { nis: "12427610", nama: "MUHAMMAD AKMAL RIZKI", kelas: "XI PM. 2" },
+                { nis: "12427615", nama: "MUHAMMAD AMRILLAH FAJRI", kelas: "XI PM. 2" },
+                { nis: "12427625", nama: "MUHAMMAD FAHRI AKBAR ALDIANO", kelas: "XI PM. 2" },
+                { nis: "12427633", nama: "MUHAMMAD GIZA NUZULA RAMADAN", kelas: "XI PM. 2" },
+                { nis: "12427638", nama: "MUHAMMAD JANUAR ALAMUDIN", kelas: "XI PM. 2" },
+                { nis: "12427672", nama: "NADINE HANDAYANI", kelas: "XI PM. 2" },
+                { nis: "12427689", nama: "NAZWA AULIANI", kelas: "XI PM. 2" },
+                { nis: "12427698", nama: "NINDI FARYSHA BAHRUL", kelas: "XI PM. 2" },
+                { nis: "12427701", nama: "NINDYA SYAHRANI", kelas: "XI PM. 2" },
+                { nis: "12427719", nama: "PANJI SATRIA", kelas: "XI PM. 2" },
+                { nis: "12427743", nama: "RAISHA ANAYA PUTRI FEBRIANI", kelas: "XI PM. 2" },
+                { nis: "12427748", nama: "RANGGA JULIANTO", kelas: "XI PM. 2" },
+                { nis: "12427840", nama: "SYAMIL ABDUL FALAH", kelas: "XI PM. 2" },
+                { nis: "12427869", nama: "VINA VEBRIANA", kelas: "XI PM. 2" },
+                { nis: "12427874", nama: "VIONA WAHYU DWI UTAMI", kelas: "XI PM. 2" },
+                { nis: "12427275", nama: "AKBAR RIZKY RAMADHAN", kelas: "XI PM. 3" },
+                { nis: "12427304", nama: "ANDI FAUZAN AKBAR", kelas: "XI PM. 3" },
+                { nis: "12427305", nama: "ANDI FITRI", kelas: "XI PM. 3" },
+                { nis: "12427312", nama: "ANISA RASMAWATI", kelas: "XI PM. 3" },
+                { nis: "12427327", nama: "ARA ASTIANTY", kelas: "XI PM. 3" },
+                { nis: "12427386", nama: "DAVA KHAIRUL ARIEF", kelas: "XI PM. 3" },
+                { nis: "12427488", nama: "IBNU KAMIL", kelas: "XI PM. 3" },
+                { nis: "12427495", nama: "INDAH", kelas: "XI PM. 3" },
+                { nis: "12427532", nama: "KEVIN ANDREANSYAH PRATAMA", kelas: "XI PM. 3" },
+                { nis: "12427574", nama: "MARVEL PASHA ERLANGGA", kelas: "XI PM. 3" },
+                { nis: "12427591", nama: "MOH. RIFKI ISNAINI YUSUF", kelas: "XI PM. 3" },
+                { nis: "12326962", nama: "MUHAMAD FARIS SETIYAWAN", kelas: "XI PM. 3" },
+                { nis: "12427607", nama: "MUHAMAD RIZKY", kelas: "XI PM. 3" },
+                { nis: "12427609", nama: "MUHAMMAD ADITYA RAMADHAN", kelas: "XI PM. 3" },
+                { nis: "12427646", nama: "MUHAMMAD RASYA", kelas: "XI PM. 3" },
+                { nis: "12427648", nama: "MUHAMMAD RAYI  DWI PUTRA", kelas: "XI PM. 3" },
+                { nis: "12427659", nama: "MUHAMMAD ZAELANA", kelas: "XI PM. 3" },
+                { nis: "12427661", nama: "MUTIA FAJARIANI", kelas: "XI PM. 3" },
+                { nis: "12427680", nama: "NAISYLLA ANGGRAINI", kelas: "XI PM. 3" },
+                { nis: "12427685", nama: "NAWAF AL MAZID", kelas: "XI PM. 3" },
+                { nis: "12427710", nama: "NUR INTAN ANDINI PUTRI", kelas: "XI PM. 3" },
+                { nis: "12427712", nama: "NURHOTIJAH", kelas: "XI PM. 3" },
+                { nis: "12427722", nama: "PRAYOGA PRATAMA", kelas: "XI PM. 3" },
+                { nis: "12427735", nama: "RADITYA BAYU PRATAMA", kelas: "XI PM. 3" },
+                { nis: "12427751", nama: "RASYA MALIKAH NOER AISY", kelas: "XI PM. 3" },
+                { nis: "12427778", nama: "RYNGGO JULIAN VELON SHAHPUTRA", kelas: "XI PM. 3" },
+                { nis: "12427799", nama: "SASKIA VITRA", kelas: "XI PM. 3" },
+                { nis: "12427839", nama: "SYAKILA NADIA SAHWA", kelas: "XI PM. 3" },
+                { nis: "22527907", nama: "WAHYU SEPTIAN RAMDANI SUTOPO", kelas: "XI PM. 3" },
+                { nis: "12427886", nama: "ZAHRA PUTRI RAMADHANI", kelas: "XI PM. 3" },
+                { nis: "12427246", nama: "ADE FEBRIANTO", kelas: "XI PM. 4" },
+                { nis: "12427265", nama: "AHMAD BAYU SATRIAJI", kelas: "XI PM. 4" },
+                { nis: "12427348", nama: "AYUDYA INDRANI", kelas: "XI PM. 4" },
+                { nis: "12427410", nama: "DILA RAMADANI", kelas: "XI PM. 4" },
+                { nis: "12427424", nama: "FACHRI ADHITYA", kelas: "XI PM. 4" },
+                { nis: "12427429", nama: "FAIRUS ALFATTAH", kelas: "XI PM. 4" },
+                { nis: "12427430", nama: "FAIRUZ ALDO SAPUTRA", kelas: "XI PM. 4" },
+                { nis: "12427432", nama: "FAJRI MAULANA", kelas: "XI PM. 4" },
+                { nis: "12427445", nama: "FAUZAN NURHAKIM", kelas: "XI PM. 4" },
+                { nis: "12427451", nama: "FIRSA TIARA SALSABILA", kelas: "XI PM. 4" },
+                { nis: "12427471", nama: "HANA PRATAMA", kelas: "XI PM. 4" },
+                { nis: "12427473", nama: "HANI PRATIWI", kelas: "XI PM. 4" },
+                { nis: "12427505", nama: "IVANDER BAIHAQI GINTING", kelas: "XI PM. 4" },
+                { nis: "12427507", nama: "JAMILA DIAH MALIKA", kelas: "XI PM. 4" },
+                { nis: "12427535", nama: "KEYLA SALSASABILLA KIRANA", kelas: "XI PM. 4" },
+                { nis: "12427553", nama: "KRIS MIKHAEL SURONO", kelas: "XI PM. 4" },
+                { nis: "12427566", nama: "M. HERWIN RAHMADANI", kelas: "XI PM. 4" },
+                { nis: "12427653", nama: "MUHAMMAD RISKI FAHREZA", kelas: "XI PM. 4" },
+                { nis: "12427733", nama: "RADIFAN RASYA PRADANA", kelas: "XI PM. 4" },
+                { nis: "12427744", nama: "RAISHA HASANAH SURTIAWAN", kelas: "XI PM. 4" },
+                { nis: "12427756", nama: "RAZQA AULIA RAMADHAN", kelas: "XI PM. 4" },
+                { nis: "12427855", nama: "TEDI SYAH", kelas: "XI PM. 4" },
+                { nis: "12427876", nama: "WAHYU DWI RIZKI SAPUTRA", kelas: "XI PM. 4" },
+                { nis: "12427877", nama: "WASKITO TRIYAS APRIANSYAH", kelas: "XI PM. 4" },
+            ],
+            loans: []
+        };
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if(!container) return;
+            const toast = document.createElement('div');
+            toast.className = `bg-gray-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 toast-notification border ${type === 'error' ? 'border-red-500' : 'border-gray-700'}`;
+            toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'bell'}" class="w-5 h-5 ${type === 'error' ? 'text-red-400' : 'text-cyan-400'}"></i><span class="text-sm font-semibold">${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        async function sendTelegram(msg) {
+            const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_CHAT_ID, text: msg, parse_mode: 'Markdown' })
+                });
+            } catch (e) { console.error("Gagal kirim Telegram"); }
+        }
+
+        function calculateFine(loan, condition) {
+            let fine = 0;
+            const today = new Date();
+            const dueDate = new Date(loan.tgl_kembali_seharusnya);
+            const book = state.books.find(b => b.id === loan.id_buku);
+
+            if (today > dueDate && loan.status === 'dipinjam') {
+                const diffTime = today.getTime() - dueDate.getTime();
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) fine += diffDays * CONFIG.FINE_PER_DAY;
+            }
+
+            if (condition === 'rusak' || condition === 'hilang') {
+                if (book && (book.kategori.toLowerCase() === 'novel' || book.kategori.toLowerCase() === 'sastra')) {
+                    fine += CONFIG.FINE_DAMAGE_NOVEL;
+                } else {
+                    fine += CONFIG.FINE_DAMAGE_STUDY;
+                }
+            }
+            return fine;
+        }
+
+        function showView(viewName) {
+            state.view = viewName;
+            if(viewName === 'admin-dashboard') state.adminTab = 'loans';
+            renderContent();
+            window.scrollTo(0,0);
+        }
+
+        function setAdminTab(tabName) { state.adminTab = tabName; renderContent(); }
+
+        function handleSearch(val) {
+            state.searchQuery = val; renderContent();
+            const input = document.getElementById('home-search-input');
+            if(input) { input.focus(); input.setSelectionRange(val.length, val.length); }
+        }
+
+        function handleAdminSearch(val) {
+            state.adminSearchQuery = val; renderContent();
+            const input = document.getElementById('admin-search-input');
+            if(input) { input.focus(); input.setSelectionRange(val.length, val.length); }
+        }
+
+        function handleAddBook(e) {
+            e.preventDefault();
+            const judul = document.getElementById('new-judul').value;
+            const penulis = document.getElementById('new-penulis').value;
+            const kategori = document.getElementById('new-kategori').value;
+            const rak = document.getElementById('new-rak').value;
+            const stok = parseInt(document.getElementById('new-stok').value);
+            const gambar = document.getElementById('new-gambar').value;
+            const newId = state.books.length > 0 ? Math.max(...state.books.map(b => b.id)) + 1 : 1;
+            state.books.push({ id: newId, judul, penulis, kategori, rak, stok, gambar });
+            showToast("Buku baru berhasil ditambahkan!");
+            renderContent();
+        }
+
+        function handleDeleteBook(id) {
+            if(confirm("Apakah Anda yakin ingin menghapus buku ini?")) {
+                state.books = state.books.filter(b => b.id !== id);
+                showToast("Buku berhasil dihapus.");
+                renderContent();
+            }
+        }
+
+        function handleAddStudent(e) {
+            e.preventDefault();
+            const nis = document.getElementById('new-nis').value;
+            const nama = document.getElementById('new-nama').value;
+            const kelas = document.getElementById('new-kelas').value;
+
+            if(state.students.some(s => s.nis === nis)) {
+                showToast("NIS sudah terdaftar dalam sistem!", "error");
+                return;
+            }
+
+            state.students.push({ nis, nama: nama.toUpperCase(), kelas });
+            showToast("Data siswa baru berhasil ditambahkan!");
+            renderContent();
+        }
+
+        function handleDeleteStudent(nis) {
+            if(confirm("Apakah Anda yakin ingin menghapus data siswa ini?")) {
+                state.students = state.students.filter(s => s.nis !== nis);
+                showToast("Data siswa berhasil dihapus.");
+                renderContent();
+            }
+        }
+
+        async function handleBorrowRequest(bookId) {
+            if (!state.currentUser) { state.view = 'login'; renderContent(); return; }
+            const student = state.currentUser.data;
+            const book = state.books.find(b => b.id === bookId);
+
+            if (state.loans.some(l => l.id_siswa === student.nis && (l.status === 'dipinjam' || l.status === 'menunggu'))) {
+                showToast("Selesaikan atau tunggu proses pinjaman sebelumnya!", "error"); return;
+            }
+
+            // Gunakan addWorkingDays: 7 hari kerja, skip Sabtu & Minggu
+            const tglKembali = addWorkingDays(new Date(), CONFIG.LOAN_DURATION_DAYS);
+
+            state.loans.push({
+                id: Date.now(), id_siswa: student.nis, nama_siswa: student.nama, id_buku: bookId, judul_buku: book.judul,
+                status: 'menunggu', tgl_kembali_seharusnya: tglKembali.toISOString(), notified_expired: false
+            });
+            book.stok--;
+
+            const msg = `*PERMINTAAN PEMINJAMAN* ⏳\n\nHalo *${student.nama}*,\n\nPermintaan pinjam buku:\n📖 *${book.judul}*\n\nSilakan ambil di *RAK ${book.rak}* dan minta ACC ke Admin!`;
+            await sendTelegram(msg);
+            showToast("Meminta pinjaman! Tunggu ACC Admin.");
+            state.view = 'student-dashboard'; renderContent();
+        }
+
+        async function handleAccBorrow(loanId) {
+            const loan = state.loans.find(l => l.id === loanId);
+            const book = state.books.find(b => b.id === loan.id_buku);
+            loan.status = 'dipinjam';
+
+            // Waktu hitung mundur 7 hari KERJA dimulai persis dari saat Admin klik ACC (skip Sabtu & Minggu)
+            const tglKembali = addWorkingDays(new Date(), CONFIG.LOAN_DURATION_DAYS);
+            loan.tgl_kembali_seharusnya = tglKembali.toISOString();
+
+            const dateStr = tglKembali.toLocaleDateString('id-ID') + ' ' + tglKembali.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
+            const msg = `*BUKU TELAH DIAMBIL & DI-ACC* ✅\n\nHalo *${loan.nama_siswa}*,\n\nBuku yang Anda pinjam telah di-ACC admin dan waktu peminjaman telah dimulai:\n📖 *${book.judul}*\n📅 Batas Kembali: *${dateStr}*\n⏳ Masa Pinjam: *${CONFIG.LOAN_DURATION_DAYS} Hari Kerja (Senin–Jumat)*\n\nSelamat membaca!`;
+            await sendTelegram(msg);
+            showToast("Buku di-ACC.");
+            renderContent();
+        }
+
+        async function handleCancelBorrow(loanId) {
+            if(!confirm("Yakin ingin membatalkan peminjaman?")) return;
+            const loan = state.loans.find(l => l.id === loanId);
+            const book = state.books.find(b => b.id === loan.id_buku);
+            loan.status = 'dibatalkan'; book.stok++;
+            const msg = `*BATAL PINJAM* ❌\n\nHalo *${loan.nama_siswa}*,\n\nPeminjaman buku dibatalkan:\n📖 *${book.judul}*`;
+            await sendTelegram(msg);
+            showToast("Dibatalkan.");
+            renderContent();
+        }
+
+        async function handleReturn(loanId, condition) {
+            const loan = state.loans.find(l => l.id === loanId);
+            const book = state.books.find(b => b.id === loan.id_buku);
+            const denda = calculateFine(loan, condition);
+
+            loan.status = condition === 'hilang' ? 'hilang' : 'kembali';
+            loan.tgl_dikembalikan = new Date().toISOString();
+            loan.denda = denda;
+
+            if (condition !== 'hilang') book.stok++;
+
+            let dendaMsg = denda > 0 ? `\n💰 Denda: *Rp ${denda.toLocaleString('id-ID')}*` : `\n💰 Denda: *Rp 0*`;
+            let msg = '';
+
+            if (condition === 'baik') {
+                msg = `*PENGEMBALIAN BUKU BERHASIL* ✅\n\nHalo *${loan.nama_siswa}*,\n\nBuku:\n📖 *${book.judul}*\n📋 Kondisi: *Baik*${dendaMsg}\n\nTerima kasih!`;
+            } else if (condition === 'rusak') {
+                msg = `*PENGEMBALIAN BUKU (RUSAK)* ⚠️\n\nHalo *${loan.nama_siswa}*,\n\nBuku dikembalikan dlm kondisi *rusak*:\n📖 *${book.judul}*${dendaMsg}\n\nHarap lebih berhati-hati.`;
+            } else if (condition === 'hilang') {
+                msg = `*LAPORAN BUKU HILANG* ❌\n\nHalo *${loan.nama_siswa}*,\n\nBuku yang dipinjam dilaporkan *hilang*:\n📖 *${book.judul}*${dendaMsg}\n\nHarap segera selesaikan administrasi denda.`;
+            }
+
+            await sendTelegram(msg);
+            showToast("Status pengembalian diproses.");
+            renderContent();
+        }
+
+        function login(role) {
+            if (role === 'admin') {
+                const pin = document.getElementById('admin-pin').value;
+                if (pin === CONFIG.ADMIN_PASSWORD) {
+                    state.currentUser = { role: 'admin' }; state.view = 'home'; showToast("Selamat datang, Admin!");
+                } else { showToast("Sandi Admin Salah!", "error"); }
+            } else {
+                const nama = document.getElementById('login-nama').value;
+                const nis = document.getElementById('login-nis').value;
+                const student = state.students.find(s => s.nis === nis && s.nama.toLowerCase().trim() === nama.toLowerCase().trim());
+                if (student) {
+                    state.currentUser = { role: 'student', data: student }; state.view = 'home'; showToast(`Halo, ${student.nama}!`);
+                } else { showToast("Nama atau NIS tidak ditemukan!", "error"); }
+            }
+            renderContent();
+        }
+
+        function logout() { state.currentUser = null; state.view = 'home'; renderContent(); }
+
+        function renderContent() {
+            const content = document.getElementById('main-content');
+            const authSection = document.getElementById('auth-section');
+
+            if (state.currentUser) {
+                let dashboardTarget = state.currentUser.role === 'admin' ? 'admin-dashboard' : 'student-dashboard';
+                authSection.innerHTML = `<div class="flex items-center gap-2"><div class="bg-blue-50 px-3 py-1.5 rounded-full text-blue-700 text-[10px] font-bold uppercase cursor-default">${state.currentUser.role === 'admin' ? 'ADMIN' : state.currentUser.data.nama}</div><button onclick="showView('${dashboardTarget}')" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition-all" title="Riwayat / Dashboard"><i data-lucide="history" class="w-5 h-5"></i></button><button onclick="logout()" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg transition-all" title="Keluar"><i data-lucide="log-out" class="w-5 h-5"></i></button></div>`;
+            } else {
+                authSection.innerHTML = `<button onclick="showView('login')" class="bg-blue-800 text-white px-5 py-2 rounded-full font-bold text-xs uppercase">Login</button>`;
+            }
+
+            switch (state.view) {
+                case 'home': content.innerHTML = renderHome(); break;
+                case 'catalog': content.innerHTML = renderCatalog(); break;
+                case 'login': content.innerHTML = renderLogin(); break;
+                case 'admin-dashboard': content.innerHTML = renderAdminDashboard(); break;
+                case 'student-dashboard': content.innerHTML = renderStudentDashboard(); break;
+                case 'profil-sambutan': content.innerHTML = renderProfilSambutan(); break;
+                case 'profil-visi-misi': content.innerHTML = renderProfilVisiMisi(); break;
+                case 'profil-struktur': content.innerHTML = renderProfilStruktur(); break;
+                case 'profil-sejarah': content.innerHTML = renderProfilSejarah(); break;
+                case 'profil-bidang-kerja': content.innerHTML = renderProfilBidangKerja(); break;
+                case 'profil-sarana': content.innerHTML = renderProfilSarana(); break;
+            }
+            lucide.createIcons();
+        }
+
+        function renderHome() {
+            return `<div class="relative unpam-gradient text-white py-16 text-center"><h2 class="text-2xl md:text-4xl font-extrabold mb-4 uppercase tracking-tighter">Perpustakaan Digital <br><span class="text-cyan-400">SMK Sasmita Jaya 1</span></h2><div class="max-w-xl mx-auto relative px-4"><i data-lucide="search" class="absolute left-7 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i><input type="text" id="home-search-input" placeholder="Cari buku..." oninput="handleSearch(this.value)" value="${state.searchQuery}" class="w-full pl-14 pr-6 py-4 rounded-full text-gray-900 shadow-xl text-sm focus:outline-none focus:ring-4 focus:ring-cyan-500/30"></div></div>${renderCatalog()}`;
+        }
+
+        function renderCatalog() {
+            const filtered = state.books.filter(b => b.judul.toLowerCase().includes(state.searchQuery.toLowerCase()));
+            return `<div class="max-w-7xl mx-auto px-4 py-12"><div class="flex justify-between items-end mb-8 border-b pb-4"><h3 class="text-xl font-extrabold text-gray-800 uppercase tracking-tighter">${state.searchQuery ? 'Hasil Pencarian' : 'Katalog'}</h3></div><div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                ${filtered.map(book => `
+                    <div class="bg-white rounded-2xl border hover:shadow-lg transition-all overflow-hidden group">
+                        <div class="book-cover-container relative"><img src="${book.gambar}" class="book-cover-img" onerror="this.src='https://via.placeholder.com/400x600?text=No+Cover'"><span class="absolute top-3 right-3 bg-blue-950/90 text-[9px] font-bold text-white px-2 py-1 rounded shadow-md">${book.rak}</span></div>
+                        <div class="p-4"><span class="text-[8px] font-extrabold text-cyan-600 uppercase tracking-widest">${book.kategori}</span><h4 class="font-bold text-gray-900 mt-1 line-clamp-1 h-5 text-xs">${book.judul}</h4><div class="mt-4 pt-3 border-t border-dashed flex justify-between items-center"><div class="text-[9px] font-bold text-gray-700">STOK: ${book.stok}</div><button onclick="handleBorrowRequest(${book.id})" class="bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-[9px] font-bold hover:bg-blue-800 hover:text-white transition-all uppercase" ${book.stok <= 0 ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>PINJAM</button></div></div>
+                    </div>`).join('')}
+            </div></div>`;
+        }
+
+        function renderLogin() {
+            return `<div class="min-h-[70vh] flex items-center justify-center p-4"><div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"><div class="bg-white p-8 rounded-3xl shadow-xl border flex flex-col justify-between"><div><div class="text-center mb-6"><div class="bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-800"><i data-lucide="users" class="w-8 h-8"></i></div><h3 class="text-xl font-bold text-gray-800">LOGIN SISWA</h3><p class="text-xs text-gray-500">Masuk dengan Nama & NIS</p></div><div class="space-y-4"><input type="text" id="login-nama" placeholder="Nama Lengkap..." class="w-full px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-500 outline-none text-sm"><input type="text" id="login-nis" placeholder="NIS..." class="w-full px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-500 outline-none text-sm"></div></div><button onclick="login('student')" class="w-full bg-blue-800 text-white py-3 rounded-xl font-bold hover:bg-blue-900 transition-all mt-8">MASUK PERPUSTAKAAN</button></div><div class="bg-white p-8 rounded-3xl shadow-xl border flex flex-col justify-between"><div><div class="text-center mb-6"><div class="bg-red-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-800"><i data-lucide="shield-check" class="w-8 h-8"></i></div><h3 class="text-xl font-bold text-gray-800">ADMINISTRATOR</h3><p class="text-xs text-gray-500">Khusus Petugas</p></div><div class="space-y-4"><input type="password" id="admin-pin" placeholder="Sandi Akses..." class="w-full px-4 py-3 rounded-xl border focus:ring-2 focus:ring-red-500 outline-none text-sm"></div></div><button onclick="login('admin')" class="w-full bg-gray-800 text-white py-3 rounded-xl font-bold hover:bg-gray-900 transition-all mt-8">LOGIN ADMIN</button></div></div></div>`;
+        }
+
+        function renderAdminDashboard() {
+            const tabLoansClass = state.adminTab === 'loans' ? 'bg-blue-800 text-white shadow-md' : 'bg-white text-gray-600 border';
+            const tabBooksClass = state.adminTab === 'books' ? 'bg-blue-800 text-white shadow-md' : 'bg-white text-gray-600 border';
+            const tabStudentsClass = state.adminTab === 'students' ? 'bg-blue-800 text-white shadow-md' : 'bg-white text-gray-600 border';
+
+            let contentHtml = '';
+
+            if (state.adminTab === 'loans') {
+                const filtered = state.loans.filter(l => l.nama_siswa.toLowerCase().includes(state.adminSearchQuery.toLowerCase()));
+                contentHtml = `
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                        <input type="text" id="admin-search-input" placeholder="Cari siswa..." oninput="handleAdminSearch(this.value)" value="${state.adminSearchQuery}" class="px-4 py-2 bg-white border rounded-xl text-xs w-full max-w-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="bg-white rounded-2xl border shadow-sm overflow-hidden text-[10px]">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-50 border-b"><tr><th class="px-6 py-4 text-gray-700">Buku</th><th class="px-6 py-4 text-gray-700">Siswa</th><th class="px-6 py-4 text-center text-gray-700">Status</th><th class="px-6 py-4 text-right text-gray-700">Aksi</th></tr></thead>
+                            <tbody class="divide-y">
+                                ${filtered.length === 0 ? `<tr><td colspan="4" class="px-6 py-10 text-center text-gray-400 italic">Data tidak ditemukan.</td></tr>` : filtered.map(loan => `
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-bold text-gray-900">${loan.judul_buku}</td>
+                                    <td class="px-6 py-4 text-gray-700">${loan.nama_siswa} <br><span class="text-gray-400">${loan.id_siswa}</span></td>
+                                    <td class="px-6 py-4 text-center">
+                                        <span class="px-2 py-0.5 rounded-full font-bold text-[8px] uppercase ${loan.status === 'menunggu' ? 'bg-yellow-100 text-yellow-700' : (loan.status === 'dipinjam' ? 'bg-orange-100 text-orange-700' : (loan.status === 'kembali' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'))}">${loan.status}</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex flex-col items-end gap-1.5">
+                                            ${loan.status === 'menunggu' ? `<button onclick="handleAccBorrow(${loan.id})" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-[8px] font-bold uppercase transition-all hover:bg-green-700">ACC Ambil</button>` : (loan.status === 'dipinjam' ? `<div class="text-[9px] font-bold text-red-500 countdown-timer text-right mb-1" data-due="${loan.tgl_kembali_seharusnya}">Menghitung...</div><div class="flex justify-end gap-1.5"><button onclick="handleReturn(${loan.id}, 'baik')" class="bg-blue-800 text-white px-2 py-1.5 rounded-lg text-[8px] font-bold uppercase transition-all hover:bg-blue-900" title="Kondisi Baik">Selesai</button><button onclick="handleReturn(${loan.id}, 'rusak')" class="bg-yellow-500 text-white px-2 py-1.5 rounded-lg text-[8px] font-bold uppercase transition-all hover:bg-yellow-600" title="Buku Rusak">Rusak</button><button onclick="handleReturn(${loan.id}, 'hilang')" class="bg-red-600 text-white px-2 py-1.5 rounded-lg text-[8px] font-bold uppercase transition-all hover:bg-red-700" title="Buku Hilang">Hilang</button></div>` : `<span class="text-[8px] italic text-gray-400 uppercase">${loan.status}</span>`)}
+                                        </div>
+                                    </td>
+                                </tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            } else if (state.adminTab === 'books') {
+                contentHtml = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-2xl border shadow-sm h-fit">
+                            <h4 class="font-bold text-gray-800 mb-6 flex items-center gap-2"><i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i> Tambah Buku Baru</h4>
+                            <form id="add-book-form" onsubmit="handleAddBook(event)" class="space-y-4">
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">Judul Buku</label><input type="text" id="new-judul" required class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">Penulis</label><input type="text" id="new-penulis" required class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div><label class="text-[10px] font-bold text-gray-500 uppercase">Kategori</label><select id="new-kategori" required class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"><option value="Pelajaran">Pelajaran</option><option value="Novel">Novel</option><option value="Sastra">Sastra</option><option value="Teknologi">Teknologi</option></select></div>
+                                    <div><label class="text-[10px] font-bold text-gray-500 uppercase">Rak</label><input type="text" id="new-rak" required placeholder="Ex: A1" class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                </div>
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">Jumlah Stok</label><input type="number" id="new-stok" required min="1" class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">URL Gambar</label><input type="url" id="new-gambar" required placeholder="https://..." class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <button type="submit" class="w-full bg-blue-800 text-white py-3 rounded-xl text-xs font-bold hover:bg-blue-900 transition-all mt-2">Simpan Buku</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-2xl border shadow-sm overflow-hidden text-[10px]">
+                                <table class="w-full text-left">
+                                    <thead class="bg-gray-50 border-b"><tr><th class="px-6 py-4 text-gray-700">Buku</th><th class="px-6 py-4 text-gray-700">Rak & Kat</th><th class="px-6 py-4 text-center text-gray-700">Stok</th><th class="px-6 py-4 text-right text-gray-700">Aksi</th></tr></thead>
+                                    <tbody class="divide-y">
+                                        ${state.books.map(b => `
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4"><div class="flex items-center gap-3"><img src="${b.gambar}" class="w-8 h-12 object-cover rounded shadow-sm border" onerror="this.src='https://via.placeholder.com/400x600?text=No+Cover'"><div><div class="font-bold text-gray-900 text-xs">${b.judul}</div><div class="text-gray-500 text-[9px]">${b.penulis}</div></div></div></td>
+                                            <td class="px-6 py-4"><div class="font-bold text-gray-800">${b.rak}</div><div class="text-gray-500 text-[9px] uppercase">${b.kategori}</div></td>
+                                            <td class="px-6 py-4 text-center"><span class="px-2 py-0.5 rounded-full font-bold text-[8px] uppercase ${b.stok > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${b.stok}</span></td>
+                                            <td class="px-6 py-4 text-right"><button onclick="handleDeleteBook(${b.id})" class="text-red-500 hover:text-red-700 p-1 bg-red-50 rounded transition-all"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                                        </tr>`).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (state.adminTab === 'students') {
+                contentHtml = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-2xl border shadow-sm h-fit">
+                            <h4 class="font-bold text-gray-800 mb-6 flex items-center gap-2"><i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> Tambah Siswa Baru</h4>
+                            <form id="add-student-form" onsubmit="handleAddStudent(event)" class="space-y-4">
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">NIS</label><input type="text" id="new-nis" required placeholder="Cth: 12527909" class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">Nama Lengkap</label><input type="text" id="new-nama" required placeholder="Cth: ABDUL GOFUR" class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <div><label class="text-[10px] font-bold text-gray-500 uppercase">Kelas</label><input type="text" id="new-kelas" required placeholder="Cth: X PM. 1" class="w-full border rounded-lg p-2.5 mt-1 text-xs focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                                <button type="submit" class="w-full bg-blue-800 text-white py-3 rounded-xl text-xs font-bold hover:bg-blue-900 transition-all mt-2">Simpan Siswa</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-2xl border shadow-sm overflow-hidden text-[10px]">
+                                <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                                    <h4 class="font-bold text-gray-700">Daftar Siswa Terdaftar</h4>
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold">${state.students.length} Siswa</span>
+                                </div>
+                                <div class="max-h-[500px] overflow-y-auto">
+                                    <table class="w-full text-left">
+                                        <thead class="bg-white border-b sticky top-0"><tr><th class="px-6 py-4 text-gray-700">NIS</th><th class="px-6 py-4 text-gray-700">Nama Lengkap</th><th class="px-6 py-4 text-gray-700">Kelas</th><th class="px-6 py-4 text-right text-gray-700">Aksi</th></tr></thead>
+                                        <tbody class="divide-y">
+                                            ${state.students.slice().reverse().map(s => `
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-6 py-4 font-bold text-gray-900">${s.nis}</td>
+                                                <td class="px-6 py-4 text-gray-700">${s.nama}</td>
+                                                <td class="px-6 py-4 text-gray-700">${s.kelas}</td>
+                                                <td class="px-6 py-4 text-right"><button onclick="handleDeleteStudent('${s.nis}')" class="text-red-500 hover:text-red-700 p-1 bg-red-50 rounded transition-all"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                                            </tr>`).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            return `<div class="max-w-7xl mx-auto px-4 py-10"><div class="flex items-center justify-between mb-8"><h2 class="text-xl font-extrabold text-gray-800 uppercase tracking-tighter">Panel Administrator</h2></div><div class="flex gap-4 mb-8 overflow-x-auto pb-2"><button onclick="setAdminTab('loans')" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all whitespace-nowrap ${tabLoansClass}"><i data-lucide="history" class="w-4 h-4"></i> Kelola Peminjaman</button><button onclick="setAdminTab('books')" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all whitespace-nowrap ${tabBooksClass}"><i data-lucide="book-open" class="w-4 h-4"></i> Kelola Koleksi Buku</button><button onclick="setAdminTab('students')" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all whitespace-nowrap ${tabStudentsClass}"><i data-lucide="users" class="w-4 h-4"></i> Kelola Data Siswa</button></div>${contentHtml}</div>`;
+        }
+
+        function renderStudentDashboard() {
+            const myLoans = state.loans.filter(l => l.id_siswa === state.currentUser.data.nis);
+            return `<div class="max-w-4xl mx-auto px-4 py-12"><div class="unpam-gradient rounded-3xl p-8 text-white mb-10 shadow-xl flex items-center gap-8"><div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md"><i data-lucide="user" class="w-12 h-12 text-white"></i></div><div><h2 class="text-3xl font-bold text-white">${state.currentUser.data.nama}</h2><p class="text-blue-100">NIS: ${state.currentUser.data.nis}</p></div></div><h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2"><i data-lucide="clock" class="text-cyan-600"></i> Pinjaman & Riwayat Saya</h3><div class="space-y-4">
+                ${myLoans.length === 0 ? '<div class="text-center py-10 bg-gray-50 rounded-2xl border border-dashed text-gray-400 text-xs">Belum ada aktivitas peminjaman.</div>' : ''}
+                ${myLoans.map(loan => `
+                <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center transition-all hover:border-blue-100 gap-4">
+                    <div class="flex items-center gap-4"><div class="w-10 h-14 bg-gray-50 rounded overflow-hidden shrink-0"><img src="${state.books.find(b => b.id === loan.id_buku).gambar}" class="w-full h-full object-cover"></div><div class="flex flex-col"><div class="text-xs font-bold text-gray-900">${loan.judul_buku}</div><div class="text-[9px] text-gray-500 mt-1">${(loan.status === 'dipinjam' || loan.status === 'menunggu') ? `Batas Kembali: ${new Date(loan.tgl_kembali_seharusnya).toLocaleDateString('id-ID')}` : (loan.status === 'kembali' ? `Dikembalikan: ${new Date(loan.tgl_dikembalikan).toLocaleDateString('id-ID')}` : (loan.status === 'hilang' ? `Dinyatakan Hilang` : `Dibatalkan`))}</div>${loan.denda > 0 ? `<div class="text-[9px] text-red-500 font-bold mt-0.5">Denda: Rp ${loan.denda.toLocaleString('id-ID')}</div>` : ''}</div></div>
+                    <div class="flex flex-col items-end gap-1 mt-2 md:mt-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[8px] font-extrabold px-2 py-0.5 rounded-full uppercase ${loan.status === 'menunggu' ? 'bg-yellow-100 text-yellow-700' : (loan.status === 'dipinjam' ? 'bg-orange-100 text-orange-700' : (loan.status === 'kembali' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'))}">${loan.status}</span>
+                            ${loan.status === 'menunggu' ? `<button onclick="handleCancelBorrow(${loan.id})" class="bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded-full text-[8px] font-bold uppercase transition-all hover:bg-red-100">Batal</button>` : ''}
+                        </div>
+                        ${loan.status === 'dipinjam' ? `<div class="text-[9px] font-bold text-red-500 countdown-timer" data-due="${loan.tgl_kembali_seharusnya}">Menghitung...</div>` : ''}
+                    </div>
+                </div>`).join('')}
+            </div></div>`;
+        }
+
+        function renderProfilHeader(title) { return `<div class="bg-gray-100 py-10 mb-10 text-gray-900"><div class="max-w-7xl mx-auto px-4"><h2 class="text-2xl font-extrabold text-gray-800 uppercase tracking-tight border-l-4 border-blue-900 pl-4">${title}</h2></div></div>`; }
+        function renderProfilSambutan() { return `${renderProfilHeader('Sambutan Kepala Perpustakaan')} <div class="max-w-4xl mx-auto p-10 bg-white rounded-3xl shadow-sm border mb-20 text-center"><div class="w-56 h-72 bg-gray-100 rounded-2xl mx-auto mb-8 border-4 border-blue-900 overflow-hidden"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" class="w-full h-full object-cover"></div><h3 class="text-xl font-bold text-gray-900 mb-1">Ibu Nur Lingga Setya Dewi, S.IP., M.M.</h3><p class="text-[10px] text-cyan-600 font-bold mb-6 uppercase tracking-widest">Kepala Perpustakaan SMK Sasmita Jaya 1</p><p class="text-gray-600 text-sm italic">"Selamat datang di Perpustakaan Digital SMK Sasmita Jaya 1 Pamulang. Mari gunakan fasilitas ini sebaik mungkin."</p></div>`; }
+        function renderProfilStruktur() { return `${renderProfilHeader('Struktur Organisasi')} <div class="max-w-4xl mx-auto px-4 mb-20"><div class="bg-white p-12 rounded-3xl shadow-sm border text-center flex flex-col items-center"><div class="flex flex-col items-center"><div class="w-32 h-32 rounded-full border-4 border-blue-900 overflow-hidden mb-4"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" class="w-full h-full object-cover"></div><div class="w-56 p-3 bg-blue-900 text-white rounded-xl font-bold text-[10px] uppercase">Kepala Sekolah</div></div><div class="w-1 h-8 bg-blue-100"></div><div class="flex flex-col items-center"><div class="w-32 h-32 rounded-full border-4 border-cyan-600 overflow-hidden mb-4"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" class="w-full h-full object-cover"></div><div class="w-56 p-3 bg-cyan-600 text-white rounded-xl font-bold text-[10px] uppercase">Wakil Kepala Sekolah</div></div><div class="w-1 h-8 bg-blue-100"></div><div class="flex flex-col items-center"><div class="w-32 h-32 rounded-full border-4 border-blue-800 overflow-hidden mb-4"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" class="w-full h-full object-cover"></div><div class="w-56 p-3 bg-blue-800 text-white rounded-xl font-bold text-[10px] uppercase">Kepala Perpustakaan</div></div></div></div>`; }
+        function renderProfilVisiMisi() { return `${renderProfilHeader('Visi & Misi')} <div class="max-w-4xl mx-auto px-4 mb-20"><div class="bg-white p-10 rounded-3xl shadow-sm border text-center"><h4 class="text-lg font-bold text-blue-900 border-b-2 border-cyan-400 mb-4 inline-block uppercase">VISI</h4><p class="text-sm italic mb-10 text-gray-600">"Menjadi pusat rujukan digital yang unggul guna terwujudnya lulusan yang religius dan berbasis teknologi informasi."</p><h4 class="text-lg font-bold text-blue-900 border-b-2 border-cyan-400 mb-4 inline-block uppercase">MISI</h4><ul class="text-left text-sm space-y-2 text-gray-600 max-w-lg mx-auto"><li>1. Layanan mandiri berbasis teknologi informasi.</li><li>2. Koleksi buku yang berkualitas dan relevan.</li></ul></div></div>`; }
+        function renderProfilSejarah() { return `${renderProfilHeader('Sejarah')} <div class="max-w-4xl mx-auto px-4 mb-20"><div class="bg-white p-10 rounded-3xl shadow-sm border text-sm leading-relaxed text-justify text-gray-700"><p>Perpustakaan SMK Sasmita Jaya 1 didirikan untuk memfasilitasi kebutuhan riset dan literasi seluruh siswa. Seiring dengan transformasi digital pada tahun 2024, perpustakaan kini mengadopsi sistem E-Library dengan manajemen sirkulasi mandiri untuk memberikan kemudahan akses bagi seluruh warga sekolah.</p></div></div>`; }
+        function renderProfilBidangKerja() { return `${renderProfilHeader('Bidang Kerja')} <div class="max-w-4xl mx-auto px-4 mb-20"><div class="bg-white p-10 rounded-3xl shadow-sm border"><div class="border-l-4 border-blue-900 pl-4"><h4 class="font-bold text-blue-900 uppercase mb-2">Layanan Teknis</h4><p class="text-sm text-gray-600">Katalogisasi, klasifikasi, inventarisasi, dan pemeliharaan koleksi bahan pustaka baik cetak maupun digital.</p></div></div></div>`; }
+        function renderProfilSarana() { return `${renderProfilHeader('Sarana & Prasarana')} <div class="max-w-4xl mx-auto px-4 mb-20 grid md:grid-cols-2 gap-6"><div class="bg-white rounded-xl border shadow-sm overflow-hidden"><img src="https://cdn.corenexis.com/files/c/3267131720.jpg" class="h-48 w-full object-cover"><div class="p-4"><h4 class="font-bold text-blue-900 uppercase">Ruang Baca & Lesehan</h4><p class="text-xs text-gray-500 mt-1">Area ber-AC dengan Wi-Fi berkecepatan tinggi yang nyaman untuk belajar kelompok.</p></div></div><div class="bg-white rounded-xl border shadow-sm overflow-hidden"><img src="https://cdn.corenexis.com/files/c/2253813720.jpg" class="h-48 w-full object-cover"><div class="p-4"><h4 class="font-bold text-blue-900 uppercase">Area Koleksi</h4><p class="text-xs text-gray-500 mt-1">Rak buku terorganisir dengan sistem pencarian katalog digital yang responsif.</p></div></div></div>`; }
+
+        function updateCountdowns() {
+            const timers = document.querySelectorAll('.countdown-timer');
+            const now = new Date().getTime();
+
+            timers.forEach(timer => {
+                const dueDateStr = timer.getAttribute('data-due');
+                if (!dueDateStr) return;
+                const dueDate = new Date(dueDateStr).getTime();
+                const distance = dueDate - now;
+
+                if (distance <= 0) {
+                    timer.innerHTML = "WAKTU HABIS!";
+                    if (!timer.classList.contains('animate-pulse')) timer.classList.add('animate-pulse');
+                } else {
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    timer.innerHTML = `${days}h ${hours}j ${minutes}m ${seconds}d`;
+                }
+            });
+
+            // Telegram Expiration Check
+            state.loans.forEach(loan => {
+                if (loan.status === 'dipinjam' && !loan.notified_expired) {
+                    const dueTime = new Date(loan.tgl_kembali_seharusnya).getTime();
+                    if (now > dueTime) {
+                        loan.notified_expired = true;
+                        const book = state.books.find(b => b.id === loan.id_buku);
+                        const msg = `*WAKTU PINJAM HABIS* ⏰\n\nHalo *${loan.nama_siswa}*,\n\nWaktu peminjaman untuk buku:\n📖 *${book.judul}*\ntelah *HABIS*.\n\nHarap segera kembalikan ke perpustakaan. Keterlambatan akan dikenakan denda Rp 1.000/hari.`;
+                        sendTelegram(msg);
+                    }
+                }
+            });
+        }
+
+        let adInterval;
+        function startAdSlider() {
+            const slides = document.querySelectorAll('.ad-slide');
+            const dots = document.querySelectorAll('.dot');
+            if (slides.length <= 1) return;
+            clearInterval(adInterval);
+            adInterval = setInterval(() => {
+                slides[state.currentAdSlide].classList.remove('active');
+                dots[state.currentAdSlide].classList.remove('active');
+                state.currentAdSlide = (state.currentAdSlide + 1) % slides.length;
+                slides[state.currentAdSlide].classList.add('active');
+                dots[state.currentAdSlide].classList.add('active');
+            }, 4000);
+        }
+
+        function closeAdModal() { clearInterval(adInterval); const modal = document.getElementById('ad-modal'); if(modal){ modal.classList.add('opacity-0'); setTimeout(() => modal.remove(), 300); } }
+
+        window.onload = () => {
+            renderContent();
+            startAdSlider();
+            setInterval(updateCountdowns, 1000);
+        };
+    </script>
+</body>
+</html>s
